@@ -154,32 +154,17 @@ html[data-theme="light"] #trail-canvas, html[data-theme="dark"] #trail-canvas { 
 
 /* Locked project cards: blurred clip with a padlock badge, name and description beside it */
 .proj-list { display: flex; flex-direction: column; gap: 48px; margin-top: 16px; }
-.proj { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: center; }  /* picture and text split the width evenly, as in the reference */
+.proj { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 32px; align-items: center; }  /* clip about 40% of the column: the reference's on-screen size */
 .proj > * { min-width: 0; }
-.proj-media {
-  position: relative; aspect-ratio: 11 / 8; border-radius: 4px; overflow: hidden;
-  background: var(--card); border: 1px solid var(--line);
-  display: grid; place-items: center;
-}
-/* A small laptop in the middle of the panel, playing the (blurred) clip */
-.device { width: 42%; }
-.proj .device-screen {
-  position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #000;
-  border: 3px solid #0d0d0d; border-bottom-width: 4px; border-radius: 7px 7px 2px 2px;
-}
-.proj .device-screen video { display: block; width: 100%; height: 100%; object-fit: cover; filter: blur(2.5px); transform: scale(1.06); }
-.proj .device-screen.paused::after { width: 32px; height: 32px; background-size: 16px; }
-.device-base {
-  height: 5px; margin: 0 -9%; border-radius: 0 0 6px 6px;
-  background: linear-gradient(#d9d9d9, #9b9b9b); box-shadow: 0 1px 0 rgba(0,0,0,.25);
-}
-.device-base::before { content: ""; display: block; width: 16%; height: 2px; margin: 0 auto; border-radius: 0 0 3px 3px; background: rgba(0,0,0,.18); }
+.proj-media { position: relative; border-radius: 6px; overflow: hidden; aspect-ratio: 2940 / 1662; background: #0a0a0a; }
+.proj .proj-media video { display: block; width: 100%; height: 100%; object-fit: cover; filter: blur(4px); transform: scale(1.04); }
+.proj .proj-media.paused::after { width: 40px; height: 40px; background-size: 20px; }
 .lock-badge {
-  position: absolute; top: 12px; right: 12px; z-index: 2; width: 40px; height: 40px;
+  position: absolute; top: 10px; right: 10px; z-index: 2; width: 34px; height: 34px;
   display: grid; place-items: center; border-radius: 8px;
   background: var(--bg); border: 1px solid var(--line); color: var(--ink); pointer-events: none;
 }
-.lock-badge svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.lock-badge svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 .proj-text { display: flex; flex-direction: column; gap: 6px; }
 .proj-title { font-size: 20px; line-height: 1.3; font-weight: 400; color: var(--ink); }
 .proj-desc { font-size: 13px; line-height: 1.55; color: var(--body-ink); }
