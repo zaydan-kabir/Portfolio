@@ -152,6 +152,7 @@
     var fieldX = 0;
     var fieldY = 0;
     var buzzWakes = [];
+    var beeWarpWasActive = false;
 
     function clamp(value, min, max) {
       return Math.max(min, Math.min(max, value));
@@ -362,7 +363,25 @@
 
         return age < wake.duration + 720 || wake.particles.length > 0;
       });
-      if (pointerActive) {
+      // On the Design Manifesto page, only the fly warps the text. When the
+      // fly is swapped out for the regular mouse, the text stays still.
+      var warpActive = pointerActive;
+      var beeEl = document.getElementById('bee-cursor');
+      if (beeEl) {
+        warpActive = document.body.classList.contains('bee-cursor-active');
+        if (warpActive) {
+          var panelRect = panel.getBoundingClientRect();
+          var beeRect = beeEl.getBoundingClientRect();
+          targetX = beeRect.left + beeRect.width / 2 - panelRect.left;
+          targetY = beeRect.top + beeRect.height / 2 - panelRect.top;
+          if (!beeWarpWasActive) {
+            fieldX = targetX;
+            fieldY = targetY;
+          }
+        }
+        beeWarpWasActive = warpActive;
+      }
+      if (warpActive) {
         fieldX += (targetX - fieldX) * 0.34;
         fieldY += (targetY - fieldY) * 0.34;
       }
@@ -372,7 +391,7 @@
         var nextY = 0;
         var cx = item.x + item.width * 0.5;
         var cy = item.y + item.height * 0.48;
-        if (pointerActive) {
+        if (warpActive) {
           var dx = cx - fieldX;
           var dy = cy - fieldY;
           var distance = Math.sqrt(dx * dx + dy * dy);
