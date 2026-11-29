@@ -79,14 +79,24 @@
   addEventListener('resize', spy);
   spy();
 
-  // Clips: autoplay muted, loop, click (or Space/Enter) to pause
+  // Clips: start (muted, looping) when scrolled into view, pause when scrolled away.
+  // Click (or Space/Enter) pauses; a clip the viewer paused stays paused.
   document.querySelectorAll('.clip-wrap video').forEach(v => {
     const wrap = v.parentElement;
-    const toggle = () => { if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause(); };
+    let userPaused = false, autoPausing = false;
+    const play = () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+    const toggle = () => {
+      if (v.paused) { userPaused = false; play(); }
+      else { userPaused = true; v.pause(); }
+    };
     v.addEventListener('click', toggle);
     v.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } });
     v.addEventListener('play', () => wrap.classList.remove('paused'));
-    v.addEventListener('pause', () => wrap.classList.add('paused'));
-    const p = v.play(); if (p && p.catch) p.catch(() => wrap.classList.add('paused'));
+    v.addEventListener('pause', () => { if (!autoPausing) wrap.classList.add('paused'); autoPausing = false; });
+    if (!('IntersectionObserver' in window)) { play(); return; }
+    new IntersectionObserver(entries => entries.forEach(en => {
+      if (en.isIntersecting) { if (!userPaused) play(); }
+      else if (!v.paused) { autoPausing = true; v.pause(); }
+    }), { threshold: 0.5 }).observe(v);
   });
 })();
