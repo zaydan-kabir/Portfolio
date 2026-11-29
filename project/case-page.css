@@ -115,20 +115,21 @@ a, button, video, [role="button"] { cursor: none !important; }
 .facts a { color: var(--ink); text-decoration: none; }
 .facts a:hover { opacity: .7; }
 
-/* Sections */
-/* Spacing rhythm, largest to smallest:
-   between sections 112px  >  text to its visual 40px  >  heading to its text 14px = between paragraphs 14px.
-   Each heading sits much closer to its own text than to the section above, so the sections read as clear blocks. */
-.section { --sec-gap: 112px; margin-top: var(--sec-gap); scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head-h, 54px) + 32px); }
-.facts + .section { margin-top: 72px; }
-.section h2 { font-size: clamp(22px, 2.6vw, 28px); font-weight: 400; letter-spacing: -0.01em; line-height: 1.2; }
-.section h2 + .body { margin-top: 14px; }
-.section .body + * { margin-top: 40px; }
-.body { display: flex; flex-direction: column; gap: 14px; }
+/* Sections — rhythm taken from the reference case study:
+   small uppercase section label → 12px → (optional lead sentence → 8px) → text → 28px → visual,
+   then 48px, a hairline divider, 48px, and the next label. */
+.section { padding-top: 48px; margin-top: 48px; border-top: 1px solid var(--line); scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head-h, 54px) + 24px); }
+.facts + .section { margin-top: 0; border-top: 0; padding-top: 56px; }
+.section h2 { font-size: 12px; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); line-height: 1.4; }
+.section h2 + .body { margin-top: 12px; }
+.section .body + * { margin-top: 28px; }
+.body { display: flex; flex-direction: column; gap: 12px; }
+.body .lead { font-size: clamp(18px, 1.6vw, 21px); font-weight: 500; line-height: 1.35; letter-spacing: -0.005em; color: var(--ink); }
+.body .lead + p { margin-top: -4px; }
 .body p { font-size: 15px; line-height: 1.7; }
 .body strong { font-weight: 600; }
 .media { display: block; width: 100%; height: auto; aspect-ratio: var(--frame); object-fit: cover; border-radius: 6px; }
-.media-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; }
+.media-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; width: 100%; }
 .media-grid img { width: 100%; height: auto; aspect-ratio: var(--frame); object-fit: cover; border-radius: 6px; display: block; }
 .clip-wrap { position: relative; border-radius: 6px; overflow: hidden; aspect-ratio: var(--frame); background: #000; }
 .clip-wrap video { display: block; width: 100%; height: 100%; object-fit: contain; }  /* the clip's black surround fills the frame */
@@ -137,7 +138,7 @@ a, button, video, [role="button"] { cursor: none !important; }
   border-radius: 50%; pointer-events: none;
   background: rgba(0,0,0,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%23fff'/%3E%3C/svg%3E") center / 26px no-repeat;
 }
-figcaption { font-size: 13px; font-style: italic; color: var(--muted); margin-top: 8px; }
+figcaption { font-size: 13px; font-style: italic; color: var(--muted); margin-top: 12px; }
 
 /* ── Tablets & phones: the nav becomes a sideways strip under the header ── */
 @media (max-width: 860px) {
@@ -152,10 +153,10 @@ figcaption { font-size: 13px; font-style: italic; color: var(--muted); margin-to
   .toc a { border-left: 0; margin-left: 0; padding: 6px 10px; border-radius: 999px; white-space: nowrap; font-size: 13px; }
   .toc a.current { background: var(--field); }
   .cs { padding-top: 28px; }
-  .section { --sec-gap: 72px; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head-h, 54px) + 64px); }
-  .facts + .section { margin-top: 48px; }
-  .section h2 + .body { margin-top: 10px; }
-  .section .body + * { margin-top: 28px; }
+  .section { padding-top: 36px; margin-top: 36px; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head-h, 54px) + 64px); }
+  .facts + .section { padding-top: 40px; }
+  .section .body + * { margin-top: 20px; }
+  .media-grid { gap: 10px; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .body p { font-size: 14px; }
 }
