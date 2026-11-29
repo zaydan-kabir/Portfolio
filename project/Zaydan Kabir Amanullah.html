@@ -899,13 +899,13 @@
       display: grid;
       grid-template-columns: minmax(220px, 260px) minmax(0, 1fr) minmax(0, 1fr);
       grid-template-rows: auto 1fr;
-      height: 100vh; height: 100svh;
+      /* At least one screen tall, but grows so the left column never clips. */
+      min-height: 100vh; min-height: 100svh;
       padding: clamp(16px, 3vw, 48px);
       gap: 0 clamp(16px, 3vw, 36px);
-      overflow: hidden;
     }
     #about .header-spacer { grid-column: 1 / -1; height: 58px; margin-bottom: 8px; }
-    #about .left { display: flex; flex-direction: column; gap: 6px; overflow: hidden; min-height: 0; }
+    #about .left { display: flex; flex-direction: column; gap: 6px; min-height: 0; }
     #about .name { font-size: 26px; font-weight: 400; letter-spacing: -0.02em; color: var(--ink); min-height: 1.3em; }
     #about .name-cursor {
       display: inline-block; width: 2px; height: .85em; background: var(--gray2);
@@ -939,7 +939,7 @@
     #about .img-col-center { display: flex; flex-direction: column; min-height: 0; }
     #about .img-col-right { display: flex; flex-direction: column; gap: 16px; min-height: 0; }
     #about .img-box { position: relative; background: var(--gray); overflow: hidden; flex: 1; }
-    #about .img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #about .img-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
     #about #box-0 { background: var(--bg); }
     #about #box-0 img { object-position: center top; }
 
@@ -976,7 +976,7 @@
       #about .bio { font-size: 12px; }
       #about .img-col-center { margin-top: 20px; }
       #about .img-col-center .img-box { flex: none; }
-      #about .img-col-center .img-box img { height: auto; object-fit: contain; }
+      #about .img-col-center .img-box img { position: static; height: auto; object-fit: contain; }
       #about .img-col-right { display: none; }
     }
     @media (max-width: 560px) {
