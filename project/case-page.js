@@ -79,6 +79,47 @@
   addEventListener('resize', spy);
   spy();
 
+  // Image pop-up: click any case-study image to see it larger. Arrow keys / buttons step through
+  // the page's images; Esc, the close button or a click on the backdrop closes it.
+  const zoomables = Array.from(document.querySelectorAll('.cs img.media, .cs .media-grid img'));
+  if (zoomables.length) {
+    const box = document.createElement('div');
+    box.className = 'lightbox'; box.hidden = true;
+    box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Image viewer');
+    box.innerHTML = '<figure class="lb-figure"><img class="lb-img" alt=""><figcaption class="lb-count"></figcaption></figure>' +
+      '<button type="button" class="lb-btn lb-close" aria-label="Close">\u00d7</button>' +
+      '<button type="button" class="lb-btn lb-prev" aria-label="Previous image">\u2190</button>' +
+      '<button type="button" class="lb-btn lb-next" aria-label="Next image">\u2192</button>';
+    document.body.appendChild(box);
+    const big = box.querySelector('.lb-img'), count = box.querySelector('.lb-count');
+    let at = 0, opener = null;
+    const show = i => {
+      at = (i + zoomables.length) % zoomables.length;
+      big.src = zoomables[at].currentSrc || zoomables[at].src; big.alt = zoomables[at].alt;
+      count.textContent = zoomables.length > 1 ? (at + 1) + ' / ' + zoomables.length : '';
+    };
+    const open = i => { opener = document.activeElement; show(i); box.hidden = false; document.documentElement.classList.add('lb-open'); box.querySelector('.lb-close').focus(); };
+    const close = () => { box.hidden = true; document.documentElement.classList.remove('lb-open'); if (opener && opener.focus) opener.focus(); };
+    const multi = zoomables.length > 1;
+    box.querySelector('.lb-prev').hidden = box.querySelector('.lb-next').hidden = !multi;
+    box.querySelector('.lb-close').addEventListener('click', close);
+    box.querySelector('.lb-prev').addEventListener('click', e => { e.stopPropagation(); show(at - 1); });
+    box.querySelector('.lb-next').addEventListener('click', e => { e.stopPropagation(); show(at + 1); });
+    box.addEventListener('click', e => { if (e.target === box || e.target.classList.contains('lb-figure')) close(); });
+    document.addEventListener('keydown', e => {
+      if (box.hidden) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowRight' && multi) show(at + 1);
+      else if (e.key === 'ArrowLeft' && multi) show(at - 1);
+    });
+    zoomables.forEach((img, i) => {
+      img.classList.add('zoomable'); img.tabIndex = 0; img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', (img.alt ? img.alt + ' \u2014 ' : '') + 'view larger');
+      img.addEventListener('click', () => open(i));
+      img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
+    });
+  }
+
   // Clips: start (muted, looping) when scrolled into view, pause when scrolled away.
   // Click (or Space/Enter) pauses; a clip the viewer paused stays paused.
   document.querySelectorAll('.clip-wrap video').forEach(v => {
