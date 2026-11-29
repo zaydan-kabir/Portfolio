@@ -803,8 +803,7 @@
     .pc-arrow { display: inline-block; transition: transform .25s ease; }
     .panel-card:hover .pc-arrow { transform: translateX(3px); }
 
-    .about-top { display: grid; grid-template-columns: 150px minmax(0,1fr); gap: 20px; align-items: start; }
-    .about-top img { width: 150px; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: 6px; display: block; }
+    .about-top { display: block; }
     .about-top h2 { font-weight: 400; font-size: 26px; letter-spacing: -.02em; margin-bottom: 10px; }
     .about-top p { font-size: 13.5px; line-height: 1.5; margin-bottom: 8px; }
     .pc-sub { font-size: 12.5px; margin-top: 4px; }
@@ -832,8 +831,6 @@
     }
     @media (max-width: 600px) {
       #panels { padding: 72px 12px 16px; gap: 14px; }
-      .about-top { grid-template-columns: 96px minmax(0,1fr); gap: 14px; }
-      .about-top img { width: 96px; }
       .about-top h2 { font-size: 22px; }
       .pc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
     }
@@ -932,7 +929,6 @@
   <a class="panel-card" id="panel-about" href="index.html" data-page="index.html" aria-label="Open About page">
     <span class="pc-label"><span>About</span><span class="pc-open">Open about <span class="pc-arrow">→</span></span></span>
     <span class="about-top">
-      <img src="uploads/headshot-stanford.jpg" alt="Portrait of Zaydan" loading="lazy">
       <span>
         <h2>Hey, I'm Zaydan!</h2>
         <p>Raised between Bangladesh and Canada and now based in California, I study Design and Political Science at Stanford University.</p>
