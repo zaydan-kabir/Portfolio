@@ -55,17 +55,18 @@
       width: 100%; height: 100%;
       background: var(--bg);
       scrollbar-width: none;
-      overflow: hidden;
-      overscroll-behavior: none;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior-y: none;
     }
     html::-webkit-scrollbar { display: none; }
     body {
       width: 100%;
-      height: 100%;
+      min-height: 100%;
       background: var(--bg);
       color: var(--ink);
-      overflow: hidden;
-      overscroll-behavior: none;
+      overflow-x: clip;
+      overscroll-behavior-y: none;
       cursor: none;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
@@ -248,7 +249,7 @@
 
     /* ── Upcoming ticker ───────────────────────────────────── */
     #upcoming-ticker {
-      position: fixed;
+      position: absolute;
       top: 62px;
       left: 0;
       right: 0;
@@ -309,8 +310,10 @@
 
     /* ── Stage ─────────────────────────────────────────────── */
     #stage {
-      position: fixed;
-      inset: 0;
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
       /* clip is stricter than hidden — disables programmatic scroll too,
          so nothing (JS, native swipe, snap) can shift the track. */
       overflow: clip;
@@ -489,7 +492,7 @@
 
     /* ── Info / Contact buttons ─────────────────────────────── */
     #page-info-contact {
-      position: fixed; bottom: 28px; right: 32px;
+      position: absolute; bottom: 28px; right: 32px;
       z-index: 80; display: flex;
       flex-direction: row; gap: 16px;
     }
@@ -548,8 +551,7 @@
       a, button, a:hover, button:hover, .pixel-btn { cursor: auto !important; }
       #cursor, #trail-canvas { display: none; }
       .pixel-btn:hover { color: rgba(255,255,255,.55); text-shadow: none; }
-      /* Panel 2 is hidden, so block all touch panning on the stage. */
-      #stage { touch-action: none; }
+      /* The page scrolls down to the About / Work panels. */
     }
     @media (max-width: 600px) {
       #header { padding: 14px 20px 8px; }
@@ -760,6 +762,85 @@
       }
     }
   </style>
+  <style id="landing-panels">
+    /* ══ About + Work floating panels (below the hero) ══════════ */
+    #panels {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: clamp(16px, 2vw, 28px);
+      min-height: 100vh; min-height: 100svh;
+      padding: 86px clamp(16px, 2.4vw, 36px) clamp(20px, 3vw, 36px);
+      background: var(--bg);
+      font-family: 'Lora', Georgia, serif;
+      color: var(--ink);
+    }
+    .panel-card {
+      position: relative;
+      display: flex; flex-direction: column; gap: 14px;
+      padding: clamp(22px, 2.4vw, 38px);
+      min-width: 0;
+      text-decoration: none; color: inherit;
+      background: color-mix(in srgb, var(--ink) 2.5%, var(--bg));
+      border: 1px solid var(--gray3);
+      border-radius: 14px;
+      box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 4%, transparent), 0 18px 40px rgba(10,10,10,.08);
+      transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, border-color .25s ease;
+    }
+    html[data-theme="dark"] .panel-card { box-shadow: 0 18px 40px rgba(0,0,0,.45); }
+    .panel-card:hover, .panel-card:focus-visible {
+      transform: translateY(-4px);
+      border-color: color-mix(in srgb, var(--ink) 40%, transparent);
+      box-shadow: 0 26px 56px rgba(10,10,10,.14);
+      outline: none;
+    }
+    html[data-theme="dark"] .panel-card:hover { box-shadow: 0 26px 56px rgba(0,0,0,.6); }
+    .pc-label {
+      display: flex; justify-content: space-between; align-items: baseline;
+      font-size: 12px; font-style: italic; color: var(--gray2); letter-spacing: .02em;
+    }
+    .pc-open { color: var(--ink); border-bottom: 1px solid var(--gray3); transition: border-color .2s; }
+    .panel-card:hover .pc-open { border-bottom-color: var(--ink); }
+    .pc-arrow { display: inline-block; transition: transform .25s ease; }
+    .panel-card:hover .pc-arrow { transform: translateX(3px); }
+
+    .about-top { display: grid; grid-template-columns: 150px minmax(0,1fr); gap: 20px; align-items: start; }
+    .about-top img { width: 150px; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: 6px; display: block; }
+    .about-top h2 { font-weight: 400; font-size: 26px; letter-spacing: -.02em; margin-bottom: 10px; }
+    .about-top p { font-size: 13.5px; line-height: 1.5; margin-bottom: 8px; }
+    .pc-sub { font-size: 12.5px; margin-top: 4px; }
+    .pc-list { list-style: none; border-top: 1px solid var(--gray3); }
+    .pc-list li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--gray3); font-size: 13px; }
+    .pc-list li span { display: flex; flex-direction: column; min-width: 0; }
+    .pc-list em { font-size: 12px; color: var(--gray2); }
+    .pc-list i { font-size: 11.5px; color: var(--gray2); white-space: nowrap; }
+
+    .work-line { font-size: clamp(17px, 1.35vw, 22px); line-height: 1.32; color: color-mix(in srgb, var(--ink) 60%, transparent); }
+    .work-line strong { color: var(--ink); font-weight: 600; }
+    .pc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 16px; }
+    .pc-thumb {
+      position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 6px;
+      background: #141414; box-shadow: 0 0 0 1px rgba(10,10,10,.08), 0 10px 22px rgba(10,10,10,.12);
+    }
+    .pc-thumb iframe { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+    .pc-thumb iframe[data-w] { transform-origin: 0 0; }
+    .pc-thumb iframe.hf-loading { opacity: 0; }
+    .pc-name { display: block; font-size: 13.5px; margin-top: 8px; }
+    .pc-tags { display: block; font-size: 11.5px; font-style: italic; color: var(--gray2); }
+
+    @media (max-width: 1023px) {
+      #panels { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      #panels { padding: 72px 12px 16px; gap: 14px; }
+      .about-top { grid-template-columns: 96px minmax(0,1fr); gap: 14px; }
+      .about-top img { width: 96px; }
+      .about-top h2 { font-size: 22px; }
+      .pc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .panel-card, .panel-card:hover { transform: none; transition: none; }
+    }
+  </style>
   <script src="theme.js?v=20260506-trail-fix"></script>
   <link rel="stylesheet" href="theme.css?v=20260506-trail-fix">
   <style>
@@ -845,6 +926,47 @@
     </div>
   </div>
 </div>
+
+<!-- ── About + Work panels ─────────────────────────────── -->
+<section id="panels" aria-label="About and Work">
+  <a class="panel-card" id="panel-about" href="index.html" data-page="index.html" aria-label="Open About page">
+    <span class="pc-label"><span>About</span><span class="pc-open">Open about <span class="pc-arrow">→</span></span></span>
+    <span class="about-top">
+      <img src="uploads/0d1cbef6-b55a-4a5e-961b-bb37933b2c1a.jpg" alt="" loading="lazy">
+      <span>
+        <h2>Hey, I'm Zaydan!</h2>
+        <p>Raised between Bangladesh and Canada and now based in California, I study Design and Political Science at Stanford University.</p>
+        <p>The mission? Leave everything I am a part of better than I found it. Have fun doing it. And come away with some incredible stories.</p>
+      </span>
+    </span>
+    <span class="pc-sub">Experience</span>
+    <ul class="pc-list">
+        <li><span>Replit<em>Campus Ambassador</em></span><i>2026</i></li>
+        <li><span>Knot<em>Design Engineering Intern</em></span><i>2026</i></li>
+        <li><span>Marriage Pact<em>Growth</em></span><i>2026</i></li>
+        <li><span>The Stimson Center<em>South Asia Intern</em></span><i>2026</i></li>
+        <li><span>PricewaterhouseCoopers (PwC)<em>Tax Audit Intern</em></span><i>2024</i></li>
+    </ul>
+    <span class="pc-sub">Education</span>
+    <ul class="pc-list">
+        <li><span>Stanford University<em>Design &amp; Political Science</em></span></li>
+        <li><span>University of Oxford<em>Visiting Student, Politics, Philosophy &amp; Economics (PPE)</em></span></li>
+    </ul>
+  </a>
+
+  <a class="panel-card" id="panel-work" href="work.html" data-page="work.html" aria-label="Open Work page">
+    <span class="pc-label"><span>Work</span><span class="pc-open">Open work <span class="pc-arrow">→</span></span></span>
+    <p class="work-line"><strong>Zaydan Kabir Amanullah</strong> is a design engineer who's constantly <strong>prototyping and iterating</strong> on new ideas &amp; products. His work operates at the intersection of systems, people, interfaces, and the arts.</p>
+    <span class="pc-grid">
+      <span class="pc-tile"><span class="pc-thumb"><iframe data-src="knot-hyperframe/index.html?v=20260708-inline" title="Knot preview" aria-hidden="true" tabindex="-1"></iframe></span><span class="pc-name">Knot</span><span class="pc-tags">Design Engineering, Product Design, UI/UX</span></span>
+      <span class="pc-tile"><span class="pc-thumb"><iframe data-src="clarity-hyperframe/index.html?v=20261014-smaller" title="Clarity preview" aria-hidden="true" tabindex="-1"></iframe></span><span class="pc-name">Clarity</span><span class="pc-tags">Game Design, UI Design, Design Thinking</span></span>
+      <span class="pc-tile"><span class="pc-thumb"><iframe data-src="design-manifesto-hyperframe/index.html?v=20260508-bee-fig" title="Design Manifesto preview" aria-hidden="true" tabindex="-1"></iframe></span><span class="pc-name">Design Manifesto</span><span class="pc-tags">Creative Coding, UI Design</span></span>
+      <span class="pc-tile"><span class="pc-thumb"><iframe data-src="book-cover-redesign-hyperframe/index.html?v=20261013-smaller" title="Book Cover Re-Design preview" aria-hidden="true" tabindex="-1"></iframe></span><span class="pc-name">Book Cover Re-Design</span><span class="pc-tags">Digital Design, Graphic Design, Type Design</span></span>
+      <span class="pc-tile"><span class="pc-thumb"><iframe data-src="type-poster-hyperframe/index.html?v=20261013-smaller" title="Type Design Poster preview" aria-hidden="true" tabindex="-1"></iframe></span><span class="pc-name">Type Design Poster</span><span class="pc-tags">Type Design, Print Design, Graphic Design</span></span>
+      <span class="pc-tile"><span class="pc-thumb"><iframe data-src="interstellar-automata-hyperframe/index.html?v=20260930-center-core" data-w="1512" data-h="982" title="Interstellar Automata preview" aria-hidden="true" tabindex="-1"></iframe></span><span class="pc-name">Interstellar Automata</span><span class="pc-tags">Product Design</span></span>
+    </span>
+  </a>
+</section>
 
 <img id="img-horse"    src="assets/horse.png"        style="display:none">
 <img id="img-portrait" src="assets/bottom-left.png"  style="display:none">
@@ -1223,6 +1345,10 @@ const zaydanAnimationReady = (() => {
   // fillText calls). Throttle to ~30fps and skip entirely while the page is
   // animating horizontally so the scroll smoother gets a clean frame budget.
   const ASCII_FRAME_MS = 33; // ~30fps
+  let heroVisible = true;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => { heroVisible = entries[0].isIntersecting; }).observe(stage);
+  }
   let lastAsciiTs = 0;
   function tick(ts) {
     if (!lastTs) lastTs = ts;
@@ -1231,7 +1357,7 @@ const zaydanAnimationReady = (() => {
     lastTs = ts;
 
     const scrolling = bodyEl.classList.contains('is-scrolling');
-    if (!scrolling) {
+    if (!scrolling && heroVisible) {
       if (ts - lastAsciiTs >= ASCII_FRAME_MS) {
         if (horseGrid)    renderGrid(hCtx, horseGrid, H_CW, H_CH, animTime);
         if (portraitGrid) renderGrid(pCtx, portraitGrid, P_CW, P_CH, animTime);
@@ -1493,6 +1619,41 @@ const zaydanAnimationReady = (() => {
       dismiss(); document.removeEventListener('keydown', skip);
     }
   });
+})();
+</script>
+<script>
+// ── Work panel previews: load after the page, run only while near view ──
+(function () {
+  'use strict';
+  function fit() {
+    document.querySelectorAll('.pc-thumb iframe[data-w]').forEach(function (f) {
+      var t = f.parentElement, w = +f.dataset.w, h = +f.dataset.h;
+      var sc = Math.max(t.clientWidth / w, t.clientHeight / h);
+      f.style.width = w + 'px'; f.style.height = h + 'px';
+      f.style.transform = 'translate(' + ((t.clientWidth - w * sc) / 2).toFixed(2) + 'px,' + ((t.clientHeight - h * sc) / 2).toFixed(2) + 'px) scale(' + sc + ')';
+    });
+  }
+  function activate() {
+    fit();
+    document.querySelectorAll('.pc-thumb iframe[data-src]').forEach(function (f) {
+      f.classList.add('hf-loading');
+      f.addEventListener('load', function () { f.classList.remove('hf-loading'); }, { once: true });
+      f.src = f.dataset.src;
+      f.removeAttribute('data-src');
+    });
+  }
+  window.addEventListener('resize', fit);
+  if (document.readyState === 'complete') activate();
+  else window.addEventListener('load', activate, { once: true });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var f = en.target.querySelector('iframe');
+        if (f) f.style.display = en.isIntersecting ? '' : 'none';
+      });
+    }, { rootMargin: '300px 0px' });
+    document.querySelectorAll('.pc-thumb').forEach(function (t) { io.observe(t); });
+  }
 })();
 </script>
 </body>
