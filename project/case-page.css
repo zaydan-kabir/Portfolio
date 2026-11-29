@@ -154,7 +154,7 @@ html[data-theme="light"] #trail-canvas, html[data-theme="dark"] #trail-canvas { 
 
 /* Locked project cards: blurred clip with a padlock badge, name and description beside it */
 .proj-list { display: flex; flex-direction: column; gap: 48px; margin-top: 16px; }
-.proj { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 32px; align-items: center; }  /* clip about 40% of the column: the reference's on-screen size */
+.proj { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 28px; align-items: center; }  /* clip about a third of the column */
 .proj > * { min-width: 0; }
 .proj-media { position: relative; border-radius: 6px; overflow: hidden; aspect-ratio: 2940 / 1662; background: #0a0a0a; }
 .proj .proj-media video { display: block; width: 100%; height: 100%; object-fit: cover; filter: blur(4px); transform: scale(1.04); }
@@ -166,8 +166,8 @@ html[data-theme="light"] #trail-canvas, html[data-theme="dark"] #trail-canvas { 
 }
 .lock-badge svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 .proj-text { display: flex; flex-direction: column; gap: 6px; }
-.proj-title { font-size: 20px; line-height: 1.3; font-weight: 400; color: var(--ink); }
-.proj-desc { font-size: 13px; line-height: 1.55; color: var(--body-ink); }
+.proj-title { font-size: 17px; line-height: 1.3; font-weight: 400; color: var(--ink); }
+.proj-desc { font-size: 12px; line-height: 1.55; color: var(--body-ink); }
 @media (max-width: 860px) {
   .proj { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .proj-list { gap: 36px; }
