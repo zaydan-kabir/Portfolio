@@ -117,9 +117,9 @@ a, button, video, [role="button"] { cursor: none !important; }
 
 /* Sections — rhythm taken from the reference case study:
    small uppercase section label → 12px → (optional lead sentence → 8px) → text → 28px → visual,
-   then 48px, a hairline divider, 48px, and the next label. */
-.section { padding-top: 48px; margin-top: 48px; border-top: 1px solid var(--line); scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head-h, 54px) + 24px); }
-.facts + .section { margin-top: 0; border-top: 0; padding-top: 56px; }
+   then 32px, a hairline divider, 32px, and the next label. */
+.section { padding-top: 32px; margin-top: 32px; border-top: 1px solid var(--line); scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head-h, 54px) + 24px); }
+.facts + .section { margin-top: 0; border-top: 0; padding-top: 40px; }
 .section h2 { font-size: 12px; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); line-height: 1.4; }
 .section h2 + .body { margin-top: 12px; }
 .section .body + * { margin-top: 28px; }
@@ -153,8 +153,8 @@ figcaption { font-size: 13px; font-style: italic; color: var(--muted); margin-to
   .toc a { border-left: 0; margin-left: 0; padding: 6px 10px; border-radius: 999px; white-space: nowrap; font-size: 13px; }
   .toc a.current { background: var(--field); }
   .cs { padding-top: 28px; }
-  .section { padding-top: 36px; margin-top: 36px; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head-h, 54px) + 64px); }
-  .facts + .section { padding-top: 40px; }
+  .section { padding-top: 24px; margin-top: 24px; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head-h, 54px) + 64px); }
+  .facts + .section { padding-top: 28px; }
   .section .body + * { margin-top: 20px; }
   .media-grid { gap: 10px; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
