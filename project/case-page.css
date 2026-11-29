@@ -11,12 +11,14 @@
 
 html[data-theme="light"] {
   --body-ink: rgba(10,10,10,.66);
+  --card: #ecebe7;
   --muted: rgba(10,10,10,.6); --line: rgba(10,10,10,.14); --field: rgba(10,10,10,.04);
   --label-bg: rgba(10,10,10,.92); --label-ink: #f0f0f0; --label-muted: rgba(240,240,240,.68);
   --label-border: rgba(10,10,10,.2); --label-shadow: 0 12px 28px rgba(10,10,10,.18);
 }
 html[data-theme="dark"] {
   --body-ink: rgba(240,240,240,.7);
+  --card: #1b1b1b;
   --muted: rgba(240,240,240,.58); --line: rgba(240,240,240,.14); --field: rgba(240,240,240,.05);
   --label-bg: rgba(240,240,240,.94); --label-ink: #0a0a0a; --label-muted: rgba(10,10,10,.62);
   --label-border: rgba(255,255,255,.22); --label-shadow: 0 12px 26px rgba(0,0,0,.28);
@@ -154,8 +156,24 @@ html[data-theme="light"] #trail-canvas, html[data-theme="dark"] #trail-canvas { 
 .proj-list { display: flex; flex-direction: column; gap: 48px; margin-top: 16px; }
 .proj { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: center; }  /* picture and text split the width evenly, as in the reference */
 .proj > * { min-width: 0; }
-.proj-media { position: relative; border-radius: 6px; overflow: hidden; aspect-ratio: 2940 / 1662; background: #0a0a0a; }
-.proj-media video { display: block; width: 100%; height: 100%; object-fit: cover; filter: blur(6px); transform: scale(1.04); }
+.proj-media {
+  position: relative; aspect-ratio: 11 / 8; border-radius: 4px; overflow: hidden;
+  background: var(--card); border: 1px solid var(--line);
+  display: grid; place-items: center;
+}
+/* A small laptop in the middle of the panel, playing the (blurred) clip */
+.device { width: 42%; }
+.proj .device-screen {
+  position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #000;
+  border: 3px solid #0d0d0d; border-bottom-width: 4px; border-radius: 7px 7px 2px 2px;
+}
+.proj .device-screen video { display: block; width: 100%; height: 100%; object-fit: cover; filter: blur(2.5px); transform: scale(1.06); }
+.proj .device-screen.paused::after { width: 32px; height: 32px; background-size: 16px; }
+.device-base {
+  height: 5px; margin: 0 -9%; border-radius: 0 0 6px 6px;
+  background: linear-gradient(#d9d9d9, #9b9b9b); box-shadow: 0 1px 0 rgba(0,0,0,.25);
+}
+.device-base::before { content: ""; display: block; width: 16%; height: 2px; margin: 0 auto; border-radius: 0 0 3px 3px; background: rgba(0,0,0,.18); }
 .lock-badge {
   position: absolute; top: 12px; right: 12px; z-index: 2; width: 40px; height: 40px;
   display: grid; place-items: center; border-radius: 8px;
