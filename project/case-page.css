@@ -142,6 +142,12 @@ html[data-theme="light"] #trail-canvas, html[data-theme="dark"] #trail-canvas { 
   border-radius: 50%; pointer-events: none;
   background: rgba(0,0,0,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%23fff'/%3E%3C/svg%3E") center / 26px no-repeat;
 }
+/* Closing note */
+.cs-end { margin-top: 64px; display: flex; flex-direction: column; gap: 12px; }
+.cs-end-label { font-family: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace; font-size: 16px; letter-spacing: .05em; text-transform: uppercase; color: var(--ink); line-height: 1.4; }
+.cs-end-text { font-size: 15px; line-height: 1.7; color: var(--body-ink); }
+.cs-end-text a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); transition: border-color .2s; }
+.cs-end-text a:hover { border-bottom-color: var(--ink); }
 figcaption { font-size: 13px; font-style: italic; color: var(--muted); margin-top: 12px; }
 
 /* ── Tablets & phones: the nav becomes a sideways strip under the header ── */
