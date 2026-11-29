@@ -116,9 +116,15 @@ a, button, video, [role="button"] { cursor: none !important; }
 .facts a:hover { opacity: .7; }
 
 /* Sections */
-.section { margin-top: 56px; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head-h, 54px) + 24px); display: flex; flex-direction: column; gap: 16px; }
-.section h2 { font-size: clamp(22px, 2.6vw, 28px); font-weight: 400; letter-spacing: -0.01em; }
-.body { display: flex; flex-direction: column; gap: 1em; }
+/* Spacing rhythm, largest to smallest:
+   between sections 112px  >  text to its visual 40px  >  heading to its text 14px = between paragraphs 14px.
+   Each heading sits much closer to its own text than to the section above, so the sections read as clear blocks. */
+.section { --sec-gap: 112px; margin-top: var(--sec-gap); scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head-h, 54px) + 32px); }
+.facts + .section { margin-top: 72px; }
+.section h2 { font-size: clamp(22px, 2.6vw, 28px); font-weight: 400; letter-spacing: -0.01em; line-height: 1.2; }
+.section h2 + .body { margin-top: 14px; }
+.section .body + * { margin-top: 40px; }
+.body { display: flex; flex-direction: column; gap: 14px; max-width: 68ch; }
 .body p { font-size: 15px; line-height: 1.7; }
 .body strong { font-weight: 600; }
 .media { display: block; width: 100%; height: auto; aspect-ratio: var(--frame); object-fit: cover; border-radius: 6px; }
@@ -146,7 +152,10 @@ figcaption { font-size: 13px; font-style: italic; color: var(--muted); margin-to
   .toc a { border-left: 0; margin-left: 0; padding: 6px 10px; border-radius: 999px; white-space: nowrap; font-size: 13px; }
   .toc a.current { background: var(--field); }
   .cs { padding-top: 28px; }
-  .section { margin-top: 40px; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head-h, 54px) + 64px); }
+  .section { --sec-gap: 72px; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head-h, 54px) + 64px); }
+  .facts + .section { margin-top: 48px; }
+  .section h2 + .body { margin-top: 10px; }
+  .section .body + * { margin-top: 28px; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .body p { font-size: 14px; }
 }
