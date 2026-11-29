@@ -43,6 +43,8 @@ a, button, video, [role="button"] { cursor: none !important; }
   transform: translate3d(-20px, -20px, 0) translate(-50%, -50%);
 }
 #trail-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 10001; }
+/* theme.css inverts the trail in light mode; this page already draws it in the right colour */
+html[data-theme="light"] #trail-canvas, html[data-theme="dark"] #trail-canvas { filter: none !important; }
 #page-out {
   position: fixed; inset: 0; background: var(--ink); z-index: 8888;
   transform: scaleY(0); transform-origin: bottom; transition: transform .45s cubic-bezier(.76,0,.24,1);

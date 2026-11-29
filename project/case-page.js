@@ -37,7 +37,7 @@
     for (let i = 1; i < pts.length; i++) {
       const a = Math.max(0, 1 - (now - pts[i].t) / 300);
       ctx.beginPath(); ctx.moveTo(pts[i - 1].x, pts[i - 1].y); ctx.lineTo(pts[i].x, pts[i].y);
-      ctx.strokeStyle = `rgba(${rgb},${(a * 0.42).toFixed(3)})`;
+      ctx.strokeStyle = `rgba(${rgb},${(a * 0.34).toFixed(3)})`;
       ctx.lineWidth = (i / pts.length) * 2.5; ctx.stroke();
     }
     while (pts.length && now - pts[0].t > 300) pts.shift();
@@ -47,7 +47,7 @@
   document.addEventListener('mousemove', e => {
     cursor.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0) translate(-50%,-50%)`;
     pts.push({ x: e.clientX, y: e.clientY, t: Date.now() });
-    if (pts.length > 32) pts.shift();
+    if (pts.length > 40) pts.shift();
     if (!frame) frame = requestAnimationFrame(draw);
   }, { passive: true });
 
