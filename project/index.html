@@ -49,7 +49,7 @@
       background:var(--bg);
       font-family:'Lora', serif;
       color:var(--ink);
-      overflow:hidden; /* default: about view = no scroll */
+      overflow-x:hidden; overflow-y:auto; /* scrolls only if the content is taller than the window */
       cursor:none;
       -webkit-font-smoothing:antialiased;
       -moz-osx-font-smoothing:grayscale;
@@ -161,16 +161,16 @@
        ABOUT VIEW
     ════════════════════════════════════════════════════════ */
     #view-about {
-      position:fixed; inset:0; overflow:hidden;
+      position:relative;
     }
     .page {
       display: grid;
       grid-template-columns: minmax(220px, 260px) minmax(0, 1fr) minmax(0, 1fr);
       grid-template-rows: auto 1fr;
-      height: 100vh; height: 100dvh;
+      /* At least one screen tall, but grows so the left column never clips. */
+      min-height: 100vh; min-height: 100dvh;
       padding: clamp(16px, 3vw, 48px);
       gap: 0 clamp(16px, 3vw, 36px);
-      overflow: hidden;
       position:relative; z-index:2;
     }
     .header-spacer {
@@ -179,7 +179,7 @@
       margin-bottom:8px;
       border-bottom:1px solid transparent;
     }
-    .left { display:flex; flex-direction:column; gap:6px; position:relative; overflow:hidden; min-height:0; }
+    .left { display:flex; flex-direction:column; gap:6px; position:relative; min-height:0; }
     .name { font-size:26px; font-weight:400; letter-spacing:-0.02em; color:var(--ink); }
     .name-cursor {
       display:inline-block; width:2px; height:.85em;
@@ -249,7 +249,7 @@
       transition:box-shadow .3s;
     }
     .img-box:hover { box-shadow:0 8px 32px rgba(0,0,0,.08); }
-    .img-box img { width:100%; height:100%; object-fit:cover; display:none; }
+    .img-box img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:none; }
     .img-box.has-image img { display:block; }
     /* Center image: portrait photo, cover fills the cell */
     #box-0 { background:#0a0a0a; }
@@ -445,6 +445,7 @@
         height:auto;
       }
       .img-col-center .img-box img {
+        position:static;
         height:auto !important;
         object-fit:contain !important;
         object-position:center center;

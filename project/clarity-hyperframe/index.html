@@ -307,7 +307,10 @@
       .caption { font-size: 10px; bottom: 7%; width: 86%; }
       .click { display: none; }
     }
+    /* ?notext — preview without the on-screen copy (used by the landing page). */
+    html.notext .caption, html.notext .click { display: none !important; }
   </style>
+  <script>if (/[?&]notext\b/.test(location.search)) document.documentElement.classList.add('notext');</script>
 </head>
 <body>
   <div data-composition-id="clarity-preview" data-width="1512" data-height="982" data-duration="8" data-start="0" data-track-index="0">
