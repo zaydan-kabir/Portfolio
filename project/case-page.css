@@ -66,8 +66,8 @@ a, button, video, [role="button"] { cursor: none !important; }
 /* ── Page frame: left nav + content ── */
 .frame {
   --head-h: 54px;
-  max-width: 1240px; margin: 0 auto;
-  display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 56px;
+  /* nav lines up with the header's left edge; the article sits centred in the remaining space */
+  display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 48px;
   padding: calc(env(safe-area-inset-top, 0px) + var(--head-h) + 48px) 48px 120px;
 }
 .toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--head-h) + 32px); align-self: start; }
@@ -79,7 +79,7 @@ a, button, video, [role="button"] { cursor: none !important; }
 .toc a:hover { color: var(--ink); }
 .toc a.current { color: var(--ink); border-left-color: var(--ink); }
 
-.cs { min-width: 0; }
+.cs { min-width: 0; width: 100%; max-width: 1040px; margin-inline: auto; }
 
 /* Project preview */
 .embed { position: relative; width: 100%; max-width: 100%; aspect-ratio: var(--frame); border-radius: 6px; overflow: hidden; background: #0a0a0a; }
@@ -116,10 +116,11 @@ a, button, video, [role="button"] { cursor: none !important; }
 .facts a:hover { opacity: .7; }
 
 /* Sections */
-.section { margin-top: 80px; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head-h, 54px) + 24px); display: flex; flex-direction: column; gap: 20px; }
+.section { margin-top: 56px; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head-h, 54px) + 24px); display: flex; flex-direction: column; gap: 16px; }
 .section h2 { font-size: clamp(22px, 2.6vw, 28px); font-weight: 400; letter-spacing: -0.01em; }
 .body { display: flex; flex-direction: column; gap: 1em; }
 .body p { font-size: 15px; line-height: 1.7; }
+.body strong { font-weight: 600; }
 .media { display: block; width: 100%; height: auto; aspect-ratio: var(--frame); object-fit: cover; border-radius: 6px; }
 .media-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; }
 .media-grid img { width: 100%; height: auto; aspect-ratio: var(--frame); object-fit: cover; border-radius: 6px; display: block; }
@@ -145,7 +146,7 @@ figcaption { font-size: 13px; font-style: italic; color: var(--muted); margin-to
   .toc a { border-left: 0; margin-left: 0; padding: 6px 10px; border-radius: 999px; white-space: nowrap; font-size: 13px; }
   .toc a.current { background: var(--field); }
   .cs { padding-top: 28px; }
-  .section { margin-top: 56px; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head-h, 54px) + 64px); }
+  .section { margin-top: 40px; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head-h, 54px) + 64px); }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .body p { font-size: 14px; }
 }
