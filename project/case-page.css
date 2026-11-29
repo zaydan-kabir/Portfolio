@@ -124,7 +124,7 @@ html[data-theme="light"] #trail-canvas, html[data-theme="dark"] #trail-canvas { 
    then 40px of space (no divider line) and the next label. */
 .section { margin-top: 40px; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head-h, 54px) + 24px); }
 .facts + .section { margin-top: 32px; }
-.section h2 { font-size: 14px; font-weight: 400; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); line-height: 1.4; }
+.section h2 { font-family: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); line-height: 1.4; }
 .section h2 + .body { margin-top: 12px; }
 .section .body + * { margin-top: 28px; }
 .body { display: flex; flex-direction: column; gap: 12px; }
