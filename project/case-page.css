@@ -10,11 +10,13 @@
 :root { --frame: 1512 / 982; }
 
 html[data-theme="light"] {
+  --body-ink: rgba(10,10,10,.66);
   --muted: rgba(10,10,10,.6); --line: rgba(10,10,10,.14); --field: rgba(10,10,10,.04);
   --label-bg: rgba(10,10,10,.92); --label-ink: #f0f0f0; --label-muted: rgba(240,240,240,.68);
   --label-border: rgba(10,10,10,.2); --label-shadow: 0 12px 28px rgba(10,10,10,.18);
 }
 html[data-theme="dark"] {
+  --body-ink: rgba(240,240,240,.7);
   --muted: rgba(240,240,240,.58); --line: rgba(240,240,240,.14); --field: rgba(240,240,240,.05);
   --label-bg: rgba(240,240,240,.94); --label-ink: #0a0a0a; --label-muted: rgba(10,10,10,.62);
   --label-border: rgba(255,255,255,.22); --label-shadow: 0 12px 26px rgba(0,0,0,.28);
@@ -120,13 +122,13 @@ a, button, video, [role="button"] { cursor: none !important; }
    then 32px, a hairline divider, 32px, and the next label. */
 .section { padding-top: 32px; margin-top: 32px; border-top: 1px solid var(--line); scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head-h, 54px) + 24px); }
 .facts + .section { margin-top: 0; border-top: 0; padding-top: 40px; }
-.section h2 { font-size: 12px; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); line-height: 1.4; }
+.section h2 { font-size: 12px; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); line-height: 1.4; }
 .section h2 + .body { margin-top: 12px; }
 .section .body + * { margin-top: 28px; }
 .body { display: flex; flex-direction: column; gap: 12px; }
 .body .lead { font-size: clamp(18px, 1.6vw, 21px); font-weight: 500; line-height: 1.35; letter-spacing: -0.005em; color: var(--ink); }
 .body .lead + p { margin-top: -4px; }
-.body p { font-size: 15px; line-height: 1.7; }
+.body p { font-size: 15px; line-height: 1.7; color: var(--body-ink); }
 .body strong { font-weight: 600; }
 .media { display: block; width: 100%; height: auto; aspect-ratio: var(--frame); object-fit: cover; border-radius: 6px; }
 .media-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; width: 100%; }
