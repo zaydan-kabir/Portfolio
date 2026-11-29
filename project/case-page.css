@@ -152,7 +152,7 @@ html[data-theme="light"] #trail-canvas, html[data-theme="dark"] #trail-canvas { 
 
 /* Locked project cards: blurred clip with a padlock badge, name and description beside it */
 .proj-list { display: flex; flex-direction: column; gap: 48px; margin-top: 16px; }
-.proj { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 36px; align-items: center; }  /* picture gets the larger share */
+.proj { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: center; }  /* picture and text split the width evenly, as in the reference */
 .proj > * { min-width: 0; }
 .proj-media { position: relative; border-radius: 6px; overflow: hidden; aspect-ratio: 2940 / 1662; background: #0a0a0a; }
 .proj-media video { display: block; width: 100%; height: 100%; object-fit: cover; filter: blur(6px); transform: scale(1.04); }
