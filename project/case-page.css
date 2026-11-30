@@ -183,7 +183,7 @@ html[data-theme="light"] #trail-canvas, html[data-theme="dark"] #trail-canvas { 
 .clip-wrap.clip-natural video { height: auto; }
 /* Three-up grid; 'contain' shows illustrations whole on a soft panel instead of cropping them */
 .media-grid.media-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.media-grid.media-grid-contain img { object-fit: contain; background: var(--card); padding: 6%; }
+.media-grid.media-grid-contain img { object-fit: contain; background: #ecebe7; padding: 6%; }  /* same light grey in both themes: the drawings are made for a light ground */
 @media (max-width: 700px) { .media-grid.media-grid-3 { grid-template-columns: minmax(0, 1fr); } }
 
 /* Image pop-up */
