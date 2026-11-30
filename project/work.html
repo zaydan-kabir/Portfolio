@@ -307,12 +307,37 @@
        plus Book Cover and Type Poster as tall portrait tiles. Bottom —
        Design Manifesto and Knot side by side in a single band, splitting
        the same width the row above spans. */
-    .grid-item:nth-child(1) { grid-column: 5 / span 4; grid-row: 1 / span 3; }        /* Knot — top-right ⬛ */
-    .grid-item:nth-child(2) { grid-column: 1 / span 4; grid-row: 1 / span 3; }        /* Clarity — top-left 🌸 */
-    .grid-item:nth-child(3) { grid-column: 1 / span 4; grid-row: 4 / span 3; }        /* Design Manifesto — mid-left ⚪ */
-    .grid-item:nth-child(4) { grid-column: 1 / span 4; grid-row: 7 / span 3; }        /* Type Poster — bottom-left 🌸 */
-    .grid-item:nth-child(5) { grid-column: 5 / span 4; grid-row: 7 / span 3; }        /* Interstellar — bottom-right ⬛ */
-    .grid-item:nth-child(6) { grid-column: 5 / span 4; grid-row: 4 / span 3; }        /* Book Cover — mid-right 🌸 */
+    /* Tiles are placed by data-slot (1–6, reading order) rather than by
+       nth-child, so the sort bar can rearrange them without moving the
+       iframes in the DOM (moving an iframe reloads it). */
+    .grid-item[data-slot="1"] { grid-column: 1 / span 4; grid-row: 1 / span 3; }   /* top-left */
+    .grid-item[data-slot="2"] { grid-column: 5 / span 4; grid-row: 1 / span 3; }   /* top-right */
+    .grid-item[data-slot="3"] { grid-column: 1 / span 4; grid-row: 4 / span 3; }   /* mid-left */
+    .grid-item[data-slot="4"] { grid-column: 5 / span 4; grid-row: 4 / span 3; }   /* mid-right */
+    .grid-item[data-slot="5"] { grid-column: 1 / span 4; grid-row: 7 / span 3; }   /* bottom-left */
+    .grid-item[data-slot="6"] { grid-column: 5 / span 4; grid-row: 7 / span 3; }   /* bottom-right */
+
+    /* Sort bar */
+    .work-sort {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+      padding: 0 clamp(18px, 3vw, 42px); margin: 0 0 clamp(14px, 1.6vw, 20px);
+    }
+    .work-sort-label {
+      font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px;
+      letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-right: 4px;
+    }
+    .sort-chip {
+      font-family: 'Lora', Georgia, serif; font-size: 14px; font-style: italic; line-height: 1;
+      color: var(--gray2); background: none; padding: 8px 14px 9px; border-radius: 999px;
+      border: 1px solid var(--label-border);
+      transition: color .18s ease, background .18s ease, border-color .18s ease;
+    }
+    .sort-chip:hover { color: var(--ink); border-color: var(--ink); }
+    .sort-chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+    .sort-chip:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+    .grid-item { transition: opacity .35s ease, filter .35s ease; }
+    .grid-item.is-dimmed { opacity: .3; filter: grayscale(1); }
+    .grid-item.is-dimmed:hover { opacity: .85; filter: none; }
 
     .grid-item img, .grid-item iframe {
       width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(.08) saturate(.92) contrast(.96);
@@ -437,12 +462,12 @@
       .work-bio p { max-width: 100%; }
       .tool-stack { --stack-gap: 8px; }
       .work-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: clamp(52px, 10vw, 84px); gap: clamp(12px, 2.2vw, 20px); }
-      .grid-item:nth-child(1) { grid-column: 4 / span 3; grid-row: 1 / span 3; }   /* Knot */
-      .grid-item:nth-child(2) { grid-column: 1 / span 3; grid-row: 1 / span 3; }   /* Clarity */
-      .grid-item:nth-child(3) { grid-column: 1 / span 3; grid-row: 4 / span 3; }   /* Design Manifesto */
-      .grid-item:nth-child(4) { grid-column: 1 / span 3; grid-row: 7 / span 3; }   /* Type Poster */
-      .grid-item:nth-child(5) { grid-column: 4 / span 3; grid-row: 7 / span 3; }   /* Interstellar Automata */
-      .grid-item:nth-child(6) { grid-column: 4 / span 3; grid-row: 4 / span 3; }   /* Book Cover */
+      .grid-item[data-slot="1"] { grid-column: 1 / span 3; grid-row: 1 / span 3; }
+      .grid-item[data-slot="2"] { grid-column: 4 / span 3; grid-row: 1 / span 3; }
+      .grid-item[data-slot="3"] { grid-column: 1 / span 3; grid-row: 4 / span 3; }
+      .grid-item[data-slot="4"] { grid-column: 4 / span 3; grid-row: 4 / span 3; }
+      .grid-item[data-slot="5"] { grid-column: 1 / span 3; grid-row: 7 / span 3; }
+      .grid-item[data-slot="6"] { grid-column: 4 / span 3; grid-row: 7 / span 3; }
     }
     @media (max-width: 560px) {
       #header { padding-left: 18px; padding-right: 18px; }
@@ -454,23 +479,25 @@
       /* Single-column flow so each preview can carry its caption on a line
          beneath it — no fixed grid rows to leave the text overlapping the art. */
       .work-grid {
-        display: block;
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
         grid-template-columns: none;
         padding: 0 clamp(18px, 3vw, 42px);
       }
+      .sort-chip { font-size: 13px; padding: 7px 12px 8px; }
       .grid-item, .grid-item:nth-child(n) {
         display: block;
         grid-column: auto;
         grid-row: auto;
         aspect-ratio: auto;
         width: 100%;
-        margin: 0 0 28px;
+        margin: 0;
         background: none;
         box-shadow: none;
         border-radius: 0;
         overflow: visible;
       }
-      .grid-item:last-child { margin-bottom: 0; }
 
       /* A spacer reserves the preview's height so the tile keeps its size even
          when the IntersectionObserver hides an off-screen iframe with
@@ -631,13 +658,22 @@
     </div>
   </section>
 
+  <div class="work-sort" role="group" aria-label="Sort work by discipline">
+    <span class="work-sort-label">Sort by</span>
+    <button class="sort-chip" type="button" data-sort="all" aria-pressed="true">All work</button>
+    <button class="sort-chip" type="button" data-sort="product" aria-pressed="false">Product &amp; UI/UX</button>
+    <button class="sort-chip" type="button" data-sort="engineering" aria-pressed="false">Design Engineering</button>
+    <button class="sort-chip" type="button" data-sort="graphic" aria-pressed="false">Graphic &amp; Type</button>
+    <button class="sort-chip" type="button" data-sort="game" aria-pressed="false">Game Design</button>
+  </div>
+
   <main class="work-grid">
-    <a class="grid-item" href="case-knot.html" data-page="case-knot.html" data-project-link="knot" aria-label="Open Knot case study">
+    <a class="grid-item" href="case-knot.html" data-page="case-knot.html" data-project-link="knot" data-slot="2" data-tags="product engineering" aria-label="Open Knot case study">
       <iframe src="knot-hyperframe/index.html?v=20260708-inline" loading="eager" title="Knot animated preview" aria-hidden="true" style="background:#000"></iframe>
       <div class="grid-overlay"><span class="item-name">Knot</span><span class="item-subtitle">Design Engineering, Product Design, UI/UX Design</span></div>
     </a>
 
-    <a class="grid-item" href="case-clarity.html" data-page="case-clarity.html" data-project-link="clarity" aria-label="Open Clarity case study">
+    <a class="grid-item" href="case-clarity.html" data-page="case-clarity.html" data-project-link="clarity" data-slot="1" data-tags="product game" aria-label="Open Clarity case study">
       <iframe data-src="clarity-hyperframe/index.html?v=20261014-smaller" title="Clarity animated preview" aria-hidden="true"></iframe>
       <div class="grid-overlay">
         <span class="item-name">Clarity</span>
@@ -645,22 +681,22 @@
       </div>
     </a>
 
-    <a class="grid-item" href="case-design-manifesto.html" data-page="case-design-manifesto.html" data-project-link="design-manifesto" aria-label="Open Design Manifesto case study">
+    <a class="grid-item" href="case-design-manifesto.html" data-page="case-design-manifesto.html" data-project-link="design-manifesto" data-slot="3" data-tags="product engineering" aria-label="Open Design Manifesto case study">
       <iframe data-src="design-manifesto-hyperframe/index.html?v=20260508-bee-fig" title="Design Manifesto animated preview" aria-hidden="true"></iframe>
       <div class="grid-overlay"><span class="item-name">Design Manifesto</span><span class="item-subtitle">Creative Coding, UI Design</span></div>
     </a>
 
-    <a class="grid-item" href="uploads/Type%20Design%20Poster%20copy.pdf" target="_blank" rel="noopener noreferrer" data-project-link="type-poster" aria-label="Open Type Design Poster PDF">
+    <a class="grid-item" href="uploads/Type%20Design%20Poster%20copy.pdf" target="_blank" rel="noopener noreferrer" data-project-link="type-poster" data-slot="5" data-tags="graphic" aria-label="Open Type Design Poster PDF">
       <iframe data-src="type-poster-hyperframe/index.html?v=20261013-smaller" title="Type Design Poster animated preview" aria-hidden="true"></iframe>
       <div class="grid-overlay"><span class="item-name">Type Design Poster</span><span class="item-subtitle">Type Design, Print Design, Graphic Design</span></div>
     </a>
 
-    <a class="grid-item" href="https://youtu.be/Q-NRXm59fLE" data-project-link="interstellar-automata" target="_blank" rel="noopener noreferrer" aria-label="Open Interstellar Automata video">
-      <iframe data-src="interstellar-automata-hyperframe/index.html?v=20260930-center-core" data-w="1512" data-h="982" title="Interstellar Automata animated preview" aria-hidden="true"></iframe>
+    <a class="grid-item" href="https://youtu.be/Q-NRXm59fLE" data-project-link="interstellar-automata" data-slot="6" data-tags="product" target="_blank" rel="noopener noreferrer" aria-label="Open Interstellar Automata video">
+      <iframe data-src="interstellar-automata-hyperframe/index.html?v=20261130-tile&amp;tile=1" data-w="1512" data-h="982" data-fit-tile title="Interstellar Automata animated preview" aria-hidden="true"></iframe>
       <div class="grid-overlay"><span class="item-name">Interstellar Automata</span><span class="item-subtitle">Product Design</span></div>
     </a>
 
-    <a class="grid-item" href="book-cover-redesign.html" target="_blank" rel="noopener noreferrer" data-project-link="book-cover-redesign" aria-label="Open Book Cover Re-Design — My Year of Rest and Relaxation">
+    <a class="grid-item" href="book-cover-redesign.html" target="_blank" rel="noopener noreferrer" data-project-link="book-cover-redesign" data-slot="4" data-tags="graphic" aria-label="Open Book Cover Re-Design — My Year of Rest and Relaxation">
       <iframe data-src="book-cover-redesign-hyperframe/index.html?v=20261013-smaller" title="Book Cover Re-Design animated preview" aria-hidden="true"></iframe>
       <div class="grid-overlay"><span class="item-name">Book Cover Re-Design</span><span class="item-subtitle">Digital Design, Graphic Design, Type Design</span></div>
     </a>
@@ -871,6 +907,11 @@
           var tile = f.closest('.grid-item');
           var w = parseFloat(f.getAttribute('data-w')), h = parseFloat(f.getAttribute('data-h'));
           if (!tile || !w || !h) return;
+          // data-fit-tile: the composition is responsive, so render it at the
+          // tile's own shape instead of cropping it (keeps the title in view).
+          if (f.hasAttribute('data-fit-tile') && tile.clientWidth) {
+            h = w * tile.clientHeight / tile.clientWidth;
+          }
           var sc = Math.max(tile.clientWidth / w, tile.clientHeight / h);
           var tx = (tile.clientWidth - w * sc) / 2;
           var ty = (tile.clientHeight - h * sc) / 2;
@@ -904,6 +945,56 @@
         }, { rootMargin: '400px 0px' });
         document.querySelectorAll('.grid-item').forEach(function (t) { io.observe(t); });
       }
+    })();
+  </script>
+  <script>
+    // Sort bar: projects matching the chosen discipline move to the front of
+    // the grid (by data-slot / flex order, so the iframes never reload) and
+    // the rest dim. Moves animate with a FLIP transition.
+    (function () {
+      var grid = document.querySelector('.work-grid');
+      var chips = document.querySelectorAll('.sort-chip');
+      if (!grid || !chips.length) return;
+      var items = Array.prototype.slice.call(grid.querySelectorAll('.grid-item'));
+      items.forEach(function (it, i) { it.dataset.defaultSlot = it.dataset.slot; it.dataset.domIndex = i; });
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var mobileMq = window.matchMedia('(max-width: 560px)');
+
+      function apply(key) {
+        var before = items.map(function (it) { return it.getBoundingClientRect(); });
+        var matches = function (it) { return key === 'all' || (' ' + it.dataset.tags + ' ').indexOf(' ' + key + ' ') !== -1; };
+        // Desktop: reading-order slots. Mobile: original list order. Matches first in both.
+        var bySlot = items.slice().sort(function (a, b) { return a.dataset.defaultSlot - b.dataset.defaultSlot; });
+        var byDom = items.slice();
+        var rank = function (list) {
+          return list.filter(matches).concat(list.filter(function (it) { return !matches(it); }));
+        };
+        rank(bySlot).forEach(function (it, i) { it.dataset.slot = String(i + 1); });
+        rank(byDom).forEach(function (it, i) { it.style.order = key === 'all' ? '' : String(i); });
+        items.forEach(function (it) { it.classList.toggle('is-dimmed', !matches(it)); });
+        chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.sort === key)); });
+        window.dispatchEvent(new Event('resize')); // refit fixed-size previews
+
+        if (reduceMotion) return;
+        items.forEach(function (it, i) {
+          var after = it.getBoundingClientRect();
+          var dx = before[i].left - after.left, dy = before[i].top - after.top;
+          if (!dx && !dy) return;
+          it.style.transition = 'none';
+          it.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+          it.getBoundingClientRect();
+          it.style.transition = 'transform .5s cubic-bezier(.22,1,.36,1), opacity .35s ease, filter .35s ease';
+          it.style.transform = '';
+          setTimeout(function () { it.style.transition = ''; }, 520);
+        });
+        if (mobileMq.matches) {
+          if (key !== 'all' && grid.getBoundingClientRect().top < 0) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      chips.forEach(function (c) {
+        c.addEventListener('click', function () { apply(c.dataset.sort); });
+      });
     })();
   </script>
 </body>

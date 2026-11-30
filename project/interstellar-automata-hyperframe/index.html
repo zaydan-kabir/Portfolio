@@ -217,6 +217,13 @@
       line-height: 1.6;
     }
 
+    /* Tile mode (?tile=1): used by the small Work-grid preview, where the
+       default text sizes shrink below readability. */
+    html.is-tile .label { font-size: max(11px, 2.1vw); top: 6.5%; left: 5%; }
+    html.is-tile .label .dot { width: max(6px, .55vw); height: max(6px, .55vw); margin-right: max(9px, .9vw); }
+    html.is-tile .sublabel { font-size: max(10px, 1.6vw); left: 5%; bottom: 6.5%; color: rgba(240,240,240,.66); }
+    html.is-tile .meta { font-size: max(9px, 1.25vw); right: 5%; bottom: 6.5%; color: rgba(240,240,240,.5); }
+
     .vignette {
       position: absolute;
       inset: 0;
@@ -245,6 +252,7 @@
   </style>
 </head>
 <body>
+  <script>if (/[?&]tile=1\b/.test(location.search)) document.documentElement.classList.add('is-tile');</script>
   <div data-composition-id="interstellar-automata-preview" data-width="1512" data-height="982" data-duration="14" data-start="0" data-track-index="0">
     <div class="starfield" id="starfield"></div>
 
