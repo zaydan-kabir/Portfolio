@@ -643,7 +643,7 @@
       </div>
     </a>
 
-    <a class="grid-item" href="design-manifesto.html" target="_blank" rel="noopener noreferrer" data-project-link="design-manifesto" aria-label="Open Design Manifesto">
+    <a class="grid-item" href="case-design-manifesto.html" data-page="case-design-manifesto.html" data-project-link="design-manifesto" aria-label="Open Design Manifesto case study">
       <iframe data-src="design-manifesto-hyperframe/index.html?v=20260508-bee-fig" title="Design Manifesto animated preview" aria-hidden="true"></iframe>
       <div class="grid-overlay"><span class="item-name">Design Manifesto</span><span class="item-subtitle">Creative Coding, UI Design</span></div>
     </a>
@@ -753,13 +753,6 @@
       });
     });
 
-    const manifestoLink = document.querySelector('[data-project-link="design-manifesto"]');
-    if (manifestoLink) {
-      manifestoLink.addEventListener('click', e => {
-        e.preventDefault();
-        window.open(manifestoLink.href, '_blank', 'noopener,noreferrer');
-      });
-    }
 
     // Design stack: a native horizontal scroller that also auto-advances.
     // The auto-scroll runs on rAF (adjusting scrollLeft); users can freely

@@ -175,6 +175,17 @@ html[data-theme="light"] #trail-canvas, html[data-theme="dark"] #trail-canvas { 
   .lock-rule { margin-top: 32px; }
 }
 
+/* Preview that opens the project: the whole frame is a link, under the hover label and corner button */
+.embed-hit { position: absolute; inset: 0; z-index: 1; }
+.media.media-natural { aspect-ratio: auto; object-fit: initial; }
+/* Clip shown whole at its own shape */
+.clip-wrap.clip-natural { aspect-ratio: auto; }
+.clip-wrap.clip-natural video { height: auto; }
+/* Three-up grid; 'contain' shows illustrations whole on a soft panel instead of cropping them */
+.media-grid.media-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.media-grid.media-grid-contain img { object-fit: contain; background: var(--card); padding: 6%; }
+@media (max-width: 700px) { .media-grid.media-grid-3 { grid-template-columns: minmax(0, 1fr); } }
+
 /* Image pop-up */
 .zoomable { transition: opacity .2s; }
 .zoomable:hover { opacity: .9; }
