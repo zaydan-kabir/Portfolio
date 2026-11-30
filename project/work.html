@@ -115,7 +115,7 @@
     .h-link:hover::after, .h-link.active::after { transform: scaleX(1); }
 
     .work-bio {
-      padding: calc(env(safe-area-inset-top, 0px) + 96px) clamp(18px, 3vw, 42px) clamp(28px, 5vw, 78px);
+      padding: calc(env(safe-area-inset-top, 0px) + 96px) clamp(18px, 3vw, 42px) clamp(14px, 2.2vw, 34px);
       background: var(--paper);
     }
     .work-bio p {
@@ -126,7 +126,7 @@
 
     .tool-stack {
       --stack-gap: 9px;
-      padding: 0 clamp(18px, 3vw, 42px) clamp(34px, 5vw, 72px);
+      padding: 0 clamp(18px, 3vw, 42px) clamp(14px, 1.8vw, 26px);
       background: var(--paper);
     }
     .stack-inner {
@@ -327,8 +327,8 @@
       letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-right: 4px;
     }
     .sort-chip {
-      font-family: 'Lora', Georgia, serif; font-size: 14px; font-style: italic; line-height: 1;
-      color: var(--gray2); background: none; padding: 8px 14px 9px; border-radius: 999px;
+      font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12.5px; font-style: normal;
+      font-weight: 500; letter-spacing: .02em; line-height: 1; color: var(--gray2); background: none; padding: 8px 14px 9px; border-radius: 999px;
       border: 1px solid var(--label-border);
       transition: color .18s ease, background .18s ease, border-color .18s ease;
     }
@@ -472,8 +472,8 @@
     @media (max-width: 560px) {
       #header { padding-left: 18px; padding-right: 18px; }
       .h-nav { gap: 16px; }
-      .work-bio { padding-bottom: 34px; }
-      .tool-stack { padding-bottom: 32px; }
+      .work-bio { padding-bottom: 18px; }
+      .tool-stack { padding-bottom: 16px; }
       .stack-inner { gap: 14px; padding: 12px 0; }
       .tool-pill { min-height: 42px; }
       /* Single-column flow so each preview can carry its caption on a line
@@ -485,7 +485,7 @@
         grid-template-columns: none;
         padding: 0 clamp(18px, 3vw, 42px);
       }
-      .sort-chip { font-size: 13px; padding: 7px 12px 8px; }
+      .sort-chip { font-size: 12px; padding: 7px 11px 8px; }
       .grid-item, .grid-item:nth-child(n) {
         display: block;
         grid-column: auto;
