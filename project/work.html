@@ -785,6 +785,13 @@
       });
     });
 
+    window.addEventListener('pageshow', event => {
+      if (!event.persisted) return;
+      overlay.classList.remove('covering');
+      overlay.classList.add('revealing');
+      setTimeout(() => overlay.classList.remove('revealing'), 500);
+    });
+
     document.querySelectorAll('a[data-project-link]').forEach(link => {
       link.addEventListener('click', e => {
         if (link.getAttribute('href') === '#') e.preventDefault();

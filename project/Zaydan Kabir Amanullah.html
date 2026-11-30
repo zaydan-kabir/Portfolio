@@ -795,14 +795,13 @@
     }
     html[data-theme="dark"] .panel-card:hover { box-shadow: 0 26px 56px rgba(0,0,0,.6); }
     .pc-label {
-      display: flex; justify-content: space-between; align-items: baseline;
+      display: flex; justify-content: flex-end; align-items: baseline;
       font-size: 12px; font-style: italic; color: var(--gray2); letter-spacing: .02em;
     }
     .pc-open { color: var(--ink); border-bottom: 1px solid var(--gray3); transition: border-color .2s; }
     .panel-card:hover .pc-open { border-bottom-color: var(--ink); }
     .pc-arrow { display: inline-block; transition: transform .25s ease; }
     .panel-card:hover .pc-arrow { transform: translateX(3px); }
-
     .about-top { display: block; }
     .about-top h2 { font-weight: 400; font-size: 26px; letter-spacing: -.02em; margin-bottom: 10px; }
     .about-top p { font-size: 13.5px; line-height: 1.5; margin-bottom: 8px; }
@@ -925,9 +924,9 @@
 </div>
 
 <!-- ── About + Work panels ─────────────────────────────── -->
-<section id="panels" aria-label="About and Work">
-  <a class="panel-card" id="panel-about" href="index.html" data-page="index.html" aria-label="Open About page">
-    <span class="pc-label"><span>About</span><span class="pc-open">Open about <span class="pc-arrow">→</span></span></span>
+<section id="panels" aria-label="Profile and selected work">
+  <a class="panel-card" id="panel-about" href="index.html" data-page="index.html" aria-label="Profile details">
+    <span class="pc-label"><span class="pc-open">Open <span class="pc-arrow">→</span></span></span>
     <span class="about-top">
       <span>
         <h2>Hey, I'm Zaydan!</h2>
@@ -950,8 +949,8 @@
     </ul>
   </a>
 
-  <a class="panel-card" id="panel-work" href="work.html" data-page="work.html" aria-label="Open Work page">
-    <span class="pc-label"><span>Work</span><span class="pc-open">Open work <span class="pc-arrow">→</span></span></span>
+  <a class="panel-card" id="panel-work" href="work.html" data-page="work.html" aria-label="Selected work">
+    <span class="pc-label"><span class="pc-open">Open <span class="pc-arrow">→</span></span></span>
     <p class="work-line"><strong>Zaydan Kabir Amanullah</strong> is a design engineer who's constantly <strong>prototyping and iterating</strong> on new ideas &amp; products. His work operates at the intersection of systems, people, interfaces, and the arts.</p>
     <span class="pc-grid">
       <span class="pc-tile"><span class="pc-thumb"><iframe data-src="knot-hyperframe/index.html?v=20260708-inline" title="Knot preview" aria-hidden="true" tabindex="-1"></iframe></span><span class="pc-name">Knot</span><span class="pc-tags">Design Engineering, Product Design, UI/UX</span></span>
@@ -1125,6 +1124,13 @@ const zaydanAnimationReady = (() => {
       overlay.classList.add('covering');
       setTimeout(() => { window.location.href = href; }, 460);
     });
+  });
+
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    overlay.classList.remove('covering');
+    overlay.classList.add('revealing');
+    setTimeout(() => overlay.classList.remove('revealing'), 500);
   });
 
   // ── Horizontal scroll disabled ────────────────────────────────────

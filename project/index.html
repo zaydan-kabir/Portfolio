@@ -654,6 +654,13 @@
     });
   });
 
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    overlay.classList.remove('covering');
+    overlay.classList.add('revealing');
+    setTimeout(() => overlay.classList.remove('revealing'), 500);
+  });
+
   // Page reveal on load
   overlay.classList.add('revealing');
   setTimeout(() => overlay.classList.remove('revealing'), 500);
