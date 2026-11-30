@@ -496,6 +496,35 @@
       z-index: 80; display: flex;
       flex-direction: row; gap: 16px;
     }
+    /* ── Now playing (Spotify via Last.fm), bottom-left; hidden until set up in nowplaying.js ── */
+    #now-playing {
+      position: absolute; bottom: 24px; left: 32px; z-index: 82;
+      display: flex; align-items: center; gap: 10px; max-width: min(320px, 46vw);
+      padding: 6px 12px 6px 6px; border-radius: 10px; text-decoration: none;
+      background: rgba(10,10,10,.55); border: 1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      color: rgba(255,255,255,.88); transition: background .2s;
+    }
+    #now-playing[hidden] { display: none; }
+    #now-playing:hover { background: rgba(10,10,10,.75); }
+    #now-playing .np-art { width: 38px; height: 38px; border-radius: 6px; object-fit: cover; flex: none; background: rgba(255,255,255,.08); }
+    #now-playing .np-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
+    #now-playing .np-state { font-family: 'VT323', monospace; font-size: 15px; letter-spacing: .06em; text-transform: lowercase; color: rgba(255,255,255,.55); display: flex; align-items: center; gap: 6px; }
+    #now-playing .np-track { font-family: 'Lora', Georgia, serif; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #now-playing .np-artist { font-family: 'Lora', Georgia, serif; font-size: 12px; font-style: italic; color: rgba(255,255,255,.6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    /* three little bars that bounce while a song is actually playing */
+    #now-playing .np-bars { display: none; align-items: flex-end; gap: 2px; height: 10px; }
+    #now-playing.is-playing .np-bars { display: inline-flex; }
+    #now-playing .np-bars i { width: 2px; height: 100%; background: #1ed760; border-radius: 1px; animation: np-bounce 1s ease-in-out infinite; transform-origin: bottom; }
+    #now-playing .np-bars i:nth-child(2) { animation-delay: -.35s; }
+    #now-playing .np-bars i:nth-child(3) { animation-delay: -.7s; }
+    @keyframes np-bounce { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+    @media (prefers-reduced-motion: reduce) { #now-playing .np-bars i { animation: none; transform: scaleY(.7); } }
+    html[data-theme="light"] #now-playing { background: rgba(255,255,255,.7); border-color: rgba(10,10,10,.1); color: #0a0a0a; }
+    html[data-theme="light"] #now-playing:hover { background: rgba(255,255,255,.9); }
+    html[data-theme="light"] #now-playing .np-state, html[data-theme="light"] #now-playing .np-artist { color: rgba(10,10,10,.58); }
+    @media (max-width: 600px) { #now-playing { bottom: 18px; left: 16px; max-width: 52vw; padding: 5px 10px 5px 5px; } #now-playing .np-art { width: 32px; height: 32px; } }
+
     .pixel-btn {
       font-family: 'VT323', monospace;
       font-size: clamp(16px, 1.4vw, 22px);
@@ -969,6 +998,15 @@
 <div id="flash"></div>
 
 <!-- ── Info / Contact buttons ─────────────────────────── -->
+<a id="now-playing" href="#" target="_blank" rel="noopener noreferrer" hidden>
+  <img class="np-art" alt="" hidden>
+  <span class="np-text">
+    <span class="np-state"><span class="np-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="np-label">now playing</span></span>
+    <span class="np-track"></span>
+    <span class="np-artist"></span>
+  </span>
+</a>
+
 <div id="page-info-contact">
   <button class="pixel-btn" id="page-btn-info">info</button>
   <button class="pixel-btn" id="page-btn-contact">contact</button>
@@ -1658,5 +1696,6 @@ const zaydanAnimationReady = (() => {
   }
 })();
 </script>
+<script src="nowplaying.js"></script>
 </body>
 </html>
