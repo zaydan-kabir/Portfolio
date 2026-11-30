@@ -204,6 +204,17 @@ html[data-theme="light"] #trail-canvas, html[data-theme="dark"] #trail-canvas { 
 /* A quotation that opens a section */
 .body .quote { font-style: italic; font-size: 17px; line-height: 1.6; color: var(--ink); }
 
+/* Sketches floating on one grey panel, like sheets of paper on a desk */
+.float-stage {
+  background: #d9d9d6; border-radius: 8px;
+  padding: clamp(22px, 5vw, 48px) clamp(16px, 6vw, 64px);
+  display: flex; justify-content: center; align-items: flex-start; gap: clamp(16px, 5vw, 52px);
+}
+.float-stage img {
+  display: block; width: clamp(110px, 28%, 240px); height: auto; border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.18), 0 14px 30px -10px rgba(0,0,0,.35);
+}
+
 /* Image pop-up */
 .zoomable { transition: opacity .2s; }
 .zoomable:hover { opacity: .9; }

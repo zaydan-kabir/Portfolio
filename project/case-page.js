@@ -81,7 +81,7 @@
 
   // Image pop-up: click any case-study image to see it larger. Arrow keys / buttons step through
   // the page's images; Esc, the close button or a click on the backdrop closes it.
-  const zoomables = Array.from(document.querySelectorAll('.cs img.media, .cs .media-grid img'));
+  const zoomables = Array.from(document.querySelectorAll('.cs img.media, .cs .media-grid img, .cs .float-stage img'));
   if (zoomables.length) {
     const box = document.createElement('div');
     box.className = 'lightbox'; box.hidden = true;
