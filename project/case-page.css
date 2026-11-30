@@ -120,7 +120,7 @@ html[data-theme="light"] #trail-canvas, html[data-theme="dark"] #trail-canvas { 
   .embed-caption-sub { font-family: 'Lora', Georgia, serif; font-size: 14px; font-style: italic; color: var(--body-ink); line-height: 1.3; }
 }
 
-.cs-title { font-size: clamp(26px, 3.4vw, 36px); font-weight: 400; letter-spacing: -0.015em; line-height: 1.15; margin-top: 32px; text-wrap: balance; }
+.cs-title { font-family: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace; font-size: clamp(20px, 2.2vw, 26px); font-weight: 400; letter-spacing: .02em; line-height: 1.2; margin-top: 28px; text-wrap: balance; }  /* the site's heading typeface */
 
 /* Facts bar */
 .facts {
