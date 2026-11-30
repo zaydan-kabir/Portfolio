@@ -107,6 +107,12 @@ html[data-theme="light"] #trail-canvas, html[data-theme="dark"] #trail-canvas { 
   backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
 }
 .embed:hover .grid-overlay { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+/* Touch screens can't hover: show the label all the time, a little smaller, so phones get the same cue */
+@media (hover: none) {
+  .grid-overlay { opacity: 1; transform: translate(-50%, -50%) scale(1); min-width: 0; padding: 10px 16px 12px; border-radius: 16px; }
+  .item-name { font-size: 17px; }
+  .item-subtitle { font-size: 13px; }
+}
 .item-name { font-size: clamp(18px, 1.7vw, 24px); font-weight: 600; line-height: 1.15; color: var(--label-ink); }
 .item-subtitle { font-size: clamp(13px, 1.1vw, 15px); font-style: italic; color: var(--label-muted); line-height: 1.3; }
 
