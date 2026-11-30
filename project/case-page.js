@@ -120,6 +120,15 @@
     });
   }
 
+  // Fixed-size previews: draw at native size, then scale to cover the preview box
+  const fitPreviews = () => document.querySelectorAll('.embed iframe[data-w]').forEach(f => {
+    const box = f.parentElement, w = +f.dataset.w, h = +f.dataset.h;
+    const sc = Math.max(box.clientWidth / w, box.clientHeight / h);
+    f.style.width = w + 'px'; f.style.height = h + 'px';
+    f.style.transform = `translate(${(box.clientWidth - w * sc) / 2}px,${(box.clientHeight - h * sc) / 2}px) scale(${sc})`;
+  });
+  fitPreviews(); addEventListener('resize', fitPreviews);
+
   // Clips: start (muted, looping) when scrolled into view, pause when scrolled away.
   // Click (or Space/Enter) pauses; a clip the viewer paused stays paused.
   document.querySelectorAll('.clip-wrap video').forEach(v => {
