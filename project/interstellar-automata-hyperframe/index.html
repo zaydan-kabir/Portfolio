@@ -249,6 +249,8 @@
       .sublabel { font-size: 10px; }
       .meta { font-size: 9px; }
     }
+    /* No writing in the preview: the title, subtitle and corner readout are hidden (kept in the markup so the animation timeline still finds them) */
+    .label, .sublabel, .meta { display: none !important; }
   </style>
 </head>
 <body>
