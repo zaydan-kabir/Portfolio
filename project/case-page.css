@@ -13,14 +13,14 @@ html[data-theme="light"] {
   --body-ink: rgba(10,10,10,.66);
   --card: #ecebe7;
   --muted: rgba(10,10,10,.6); --line: rgba(10,10,10,.14); --field: rgba(10,10,10,.04);
-  --label-bg: rgba(10,10,10,.92); --label-ink: #f0f0f0; --label-muted: rgba(240,240,240,.68);
+  --label-bg: rgba(10,10,10,.92); --label-ink: #f0f0f0; --label-muted: rgba(240,240,240,.84);
   --label-border: rgba(10,10,10,.2); --label-shadow: 0 12px 28px rgba(10,10,10,.18);
 }
 html[data-theme="dark"] {
   --body-ink: rgba(240,240,240,.7);
   --card: #1b1b1b;
   --muted: rgba(240,240,240,.58); --line: rgba(240,240,240,.14); --field: rgba(240,240,240,.05);
-  --label-bg: rgba(240,240,240,.94); --label-ink: #0a0a0a; --label-muted: rgba(10,10,10,.62);
+  --label-bg: rgba(240,240,240,.94); --label-ink: #0a0a0a; --label-muted: rgba(10,10,10,.8);
   --label-border: rgba(255,255,255,.22); --label-shadow: 0 12px 26px rgba(0,0,0,.28);
 }
 
@@ -108,13 +108,14 @@ html[data-theme="light"] #trail-canvas, html[data-theme="dark"] #trail-canvas { 
 }
 .embed:hover .grid-overlay { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 /* Touch screens can't hover: show the label all the time, a little smaller, so phones get the same cue */
+/* Title in the heading typeface (IBM Plex Mono); subtitle in Lora italic, sized up so it reads clearly */
+.item-name { font-family: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace; font-size: clamp(18px, 1.6vw, 23px); font-weight: 400; text-transform: uppercase; letter-spacing: .05em; line-height: 1.2; color: var(--label-ink); }
+.item-subtitle { font-family: 'Lora', Georgia, serif; font-size: clamp(15px, 1.3vw, 18px); font-style: italic; font-weight: 500; color: var(--label-muted); line-height: 1.3; }
 @media (hover: none) {
   .grid-overlay { opacity: 1; transform: translate(-50%, -50%) scale(1); min-width: 0; padding: 10px 16px 12px; border-radius: 16px; }
-  .item-name { font-size: 17px; }
-  .item-subtitle { font-size: 13px; }
+  .item-name { font-size: 16px; }
+  .item-subtitle { font-size: 14px; }
 }
-.item-name { font-size: clamp(18px, 1.7vw, 24px); font-weight: 600; line-height: 1.15; color: var(--label-ink); }
-.item-subtitle { font-size: clamp(13px, 1.1vw, 15px); font-style: italic; color: var(--label-muted); line-height: 1.3; }
 
 .cs-title { font-size: clamp(26px, 3.4vw, 36px); font-weight: 400; letter-spacing: -0.015em; line-height: 1.15; margin-top: 32px; text-wrap: balance; }
 
