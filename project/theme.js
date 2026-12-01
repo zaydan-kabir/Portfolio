@@ -49,6 +49,44 @@
     addInvisibleCursorStyle();
   }
 
+  // While the page scrolls under a still mouse, different elements (videos,
+  // PDFs, links) slide under the pointer and the browser can briefly flash the
+  // system arrow as it re-checks each one. During a scroll we cover the window
+  // with an invisible layer so the pointer always sits on the same hidden-cursor
+  // element. The layer goes away when the mouse moves or a moment after
+  // scrolling stops, so clicking and hovering work as normal.
+  function setUpScrollCursorShield() {
+    if (!window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
+    var shield = document.createElement('div');
+    shield.setAttribute('aria-hidden', 'true');
+    shield.style.cssText = 'position:fixed;inset:0;z-index:2147483646;display:none;background:transparent;';
+    document.body.appendChild(shield);
+    var hideTimer = null;
+    function hideShield() {
+      clearTimeout(hideTimer);
+      shield.style.display = 'none';
+    }
+    window.addEventListener('scroll', function () {
+      shield.style.display = 'block';
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(hideShield, 250);
+    }, { passive: true });
+    var lastX = null, lastY = null;
+    document.addEventListener('mousemove', function (e) {
+      // Ignore the synthetic "moves" some browsers send while scrolling.
+      if (e.clientX !== lastX || e.clientY !== lastY) {
+        lastX = e.clientX; lastY = e.clientY;
+        hideShield();
+      }
+    }, { passive: true });
+    document.addEventListener('mousedown', hideShield);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setUpScrollCursorShield);
+  } else {
+    setUpScrollCursorShield();
+  }
+
   function applyTheme(theme) {
     theme = normalizeTheme(theme);
     root.dataset.theme = theme;
