@@ -27,6 +27,28 @@
 
   root.dataset.theme = normalizeTheme(getStoredTheme());
 
+  // Hide the system cursor with a fully transparent image instead of plain
+  // `cursor: none`. Some browsers bring the default arrow back while the page
+  // scrolls under a still mouse when the cursor is only `none`; a transparent
+  // image cursor stays invisible. Added last in <head> so it wins on every page.
+  function addInvisibleCursorStyle() {
+    if (document.getElementById('invisible-cursor-style')) return;
+    var blank = 'url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII=") 0 0, none';
+    var style = document.createElement('style');
+    style.id = 'invisible-cursor-style';
+    // :is(html, #ic#ic#ic) matches <html> but carries high specificity, so this
+    // beats page-level rules like `.pixel-btn` or `button:hover`.
+    var r = ':is(html,#ic#ic#ic)';
+    style.textContent = '@media (pointer: fine) { ' + r + ', ' + r + ' *, ' + r + ' *::before, ' + r + ' *::after ' +
+      '{ cursor: ' + blank + ' !important; } }';
+    document.head.appendChild(style);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', addInvisibleCursorStyle);
+  } else {
+    addInvisibleCursorStyle();
+  }
+
   function applyTheme(theme) {
     theme = normalizeTheme(theme);
     root.dataset.theme = theme;
