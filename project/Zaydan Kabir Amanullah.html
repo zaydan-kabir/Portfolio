@@ -814,6 +814,17 @@
 
     .work-line { font-size: clamp(17px, 1.35vw, 22px); line-height: 1.32; color: var(--ink); }
     .work-line strong { color: var(--ink); font-weight: 600; }
+    /* Role highlight: a slow-drifting gradient taken from the color blobs
+       behind the Type Design Poster and Book Cover Re-Design previews. */
+    .work-line .bio-glow {
+      background: linear-gradient(90deg, #ff2e85, #ff7e36, #5d4aff, #14b591, #ff3c1e, #ff2e85);
+      background-size: 300% 100%;
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; color: transparent; text-shadow: none;
+      animation: bio-glow-drift 14s ease-in-out infinite alternate;
+    }
+    @keyframes bio-glow-drift { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+    @media (prefers-reduced-motion: reduce) { .work-line .bio-glow { animation: none; } }
     .pc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 16px; }
     .pc-thumb {
       position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 6px;
@@ -951,7 +962,7 @@
 
   <a class="panel-card" id="panel-work" href="work.html" data-page="work.html" aria-label="Selected work">
     <span class="pc-label"><span class="pc-open">Open <span class="pc-arrow">→</span></span></span>
-    <p class="work-line"><strong>Zaydan Kabir Amanullah</strong> is a design engineer and creative technologist whose work explores the intersection of product, people, artificial intelligence, and the arts, with a focus on creating thoughtful, human-centered experiences.</p>
+    <p class="work-line"><strong>Zaydan Kabir Amanullah</strong> is a <span class="bio-glow">design engineer</span> and <span class="bio-glow">creative technologist</span> whose work explores the intersection of product, people, artificial intelligence, and the arts, with a focus on creating thoughtful, human-centered experiences.</p>
     <span class="pc-grid">
       <span class="pc-tile"><span class="pc-thumb"><iframe data-src="knot-hyperframe/index.html?v=20260708-inline" title="Knot preview" aria-hidden="true" tabindex="-1"></iframe></span><span class="pc-name">Knot</span><span class="pc-tags">Design Engineering, Product Design, UI/UX</span></span>
       <span class="pc-tile"><span class="pc-thumb"><iframe data-src="clarity-hyperframe/index.html?v=20261014-smaller&amp;notext" data-w="1512" data-h="982" title="Clarity preview" aria-hidden="true" tabindex="-1"></iframe></span><span class="pc-name">Clarity</span><span class="pc-tags">Game Design, UI Design, Design Thinking</span></span>
