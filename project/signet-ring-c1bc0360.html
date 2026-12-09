@@ -7,38 +7,36 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Eleventh Thing: A Graduation Ring</title>
 <meta name="claude:search" content="An interactive case study for CLASSICS 151 on a graduation signet ring from Appleby College. Four parts: the object and what it does, the genealogy of the signet ring from ancient seals to class rings, the social structure of who can wear it, and the personal story of losing and replacing it. Cited sources and an AI use statement. Dark, editorial, museum style, with the school's images of the ring.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a research exhibition, not a jewellery advert. The student's own essay, read closely.
    IDEA: an object file: the ring's views beside the text, the genealogy as a timeline, citations close to the claims.
-   COLOUR and TYPE: #181818 ground, silver greys. Newsreader for reading, Inter for labels.
+   COLOUR and TYPE: #181818 ground, silver greys. Times New Roman throughout.
    LAYOUT: one long vertical scroll at a 680px reading measure; the ring's five views sit beside Q2 on wide screens. */
-:root{color-scheme:dark;--bg:#181818;--bg2:#202020;--ink:#e9e9e6;--mute:#a2a29e;--line:#333}
+:root{color-scheme:dark;--serif:"Times New Roman",Times,"Liberation Serif",serif;--bg:#181818;--bg2:#202020;--ink:#e9e9e6;--mute:#a2a29e;--line:#333}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.65 Newsreader,Georgia,serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.6 var(--serif);overflow-x:clip}
 :focus-visible{outline:2px solid #fff;outline-offset:3px}
 a{color:inherit;text-underline-offset:3px}
 .bar{position:sticky;top:0;z-index:20;background:#181818ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.bar nav{display:flex;gap:4px;overflow-x:auto;padding:8px max(3vw,12px);scrollbar-width:none;font:500 14px Inter,sans-serif}
+.bar nav{display:flex;gap:4px;overflow-x:auto;padding:8px max(3vw,12px);scrollbar-width:none;font:400 16px var(--serif)}
 .bar a{flex:none;text-decoration:none;color:var(--mute);padding:8px 12px;border-radius:999px;min-height:36px;display:flex;align-items:center}
 .bar a:hover,.bar a.on{color:var(--ink);background:#ffffff12}
 .hero{max-width:1120px;margin:0 auto;padding:80px max(5vw,18px) 40px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
-.kick{font:600 14px Inter,sans-serif;color:var(--mute);margin:0 0 12px;letter-spacing:.02em}
-h1{font:500 clamp(40px,5.6vw,64px)/1.04 Newsreader,Georgia,serif;margin:0 0 22px;text-wrap:balance}
+.kick{font:400 15px var(--serif);color:var(--mute);margin:0 0 12px;letter-spacing:.12em;text-transform:uppercase}
+h1{font:400 clamp(40px,5.6vw,64px)/1.04 var(--serif);margin:0 0 22px;text-wrap:balance}
 .hero p.lede{font-size:21px;color:#cfcfcb;margin:0}
 .hero img{width:100%;max-width:400px;display:block;margin:auto;filter:drop-shadow(0 30px 40px #000)}
 .sec{padding:72px max(5vw,18px) 24px;border-top:1px solid var(--line)}
 .col{max-width:680px;margin:0 auto}
-.num{font:700 15px Inter,sans-serif;letter-spacing:.06em;margin:0 0 8px}
-h2{font:500 clamp(32px,4vw,44px)/1.1 Newsreader,Georgia,serif;margin:0 0 8px;text-wrap:balance}
+.num{font:400 16px var(--serif);letter-spacing:.12em;color:var(--mute);margin:0 0 8px}
+h2{font:400 clamp(32px,4vw,44px)/1.1 var(--serif);margin:0 0 8px;text-wrap:balance}
 .q{margin:56px 0 0}
-.qn{display:inline-block;font:700 13px Inter,sans-serif;color:#111;background:#e9e9e6;border-radius:6px;padding:4px 8px;margin:0 0 12px}
-h3{font:500 24px/1.32 Newsreader,Georgia,serif;margin:0 0 22px;color:#f2f2ef;text-wrap:pretty}
+.qn{display:inline-block;font:700 14px var(--serif);color:#111;background:#e9e9e6;border-radius:6px;padding:4px 8px;margin:0 0 12px}
+h3{font:italic 400 24px/1.32 var(--serif);margin:0 0 22px;color:#f2f2ef;text-wrap:pretty}
 p{margin:0 0 18px}
-sup{line-height:0;font:600 12px Inter,sans-serif;margin-left:1px}
+sup{line-height:0;font:600 13px var(--serif);margin-left:1px}
 sup a{text-decoration:none;color:#9fc3ea;padding:0 2px}
 sup a:hover{text-decoration:underline}
 /* Q2 with the ring's views beside it */
@@ -46,22 +44,29 @@ sup a:hover{text-decoration:underline}
 .views{position:sticky;top:90px;align-self:start;margin:0;padding-top:56px}
 .views ul{list-style:none;margin:0;padding:0;display:grid;gap:18px;justify-items:center}
 .views img{display:block;height:auto;filter:drop-shadow(0 14px 18px #000)}
-.views figcaption{font:13px/1.45 Inter,sans-serif;color:var(--mute);margin-top:20px}
-.note{font:15px/1.5 Inter,sans-serif;color:var(--mute);border-left:2px solid #555;padding:2px 0 2px 14px}
+.views figcaption{font:italic 15px/1.45 var(--serif);color:var(--mute);margin-top:20px}
+.note{font:italic 17px/1.5 var(--serif);color:var(--mute);border-left:2px solid #555;padding:2px 0 2px 14px}
 /* genealogy timeline */
 .time{list-style:none;margin:8px 0 0;padding:0;border-left:1px solid #444}
 .time li{position:relative;padding:0 0 26px 28px}
 .time li::before{content:"";position:absolute;left:-6px;top:10px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1.5px solid #cfcfcb}
-.time .era{font:600 14px Inter,sans-serif;color:var(--mute);margin:0 0 4px}
+.time .era{font:400 15px var(--serif);color:var(--mute);letter-spacing:.1em;text-transform:uppercase;margin:0 0 4px}
 .time p{margin:0}
 /* AI use and sources */
 .ai{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
 .ai p:last-child{margin:0}
-.refs{font:15px/1.55 Inter,sans-serif;color:#d4d4d0;padding-left:22px;margin:0}
+.refs{font:17px/1.5 var(--serif);color:#d4d4d0;padding-left:22px;margin:0}
 .refs li{margin:0 0 12px;padding-left:4px}
 .refs a.url{color:#9fc3ea;word-break:break-all}
 .refs li:target{background:#ffffff10;border-radius:6px}
 footer{padding:64px max(5vw,18px) 96px;border-top:1px solid var(--line)}
+/* editing (only the owner and editors see the button) */
+#edbtn{position:fixed;right:18px;bottom:18px;z-index:30;font:16px var(--serif);background:#e9e9e6;color:#111;border:0;border-radius:999px;padding:10px 18px;cursor:pointer;box-shadow:0 6px 20px #0008}
+#edbtn[hidden],#edstat[hidden]{display:none}
+#edstat{position:fixed;right:18px;bottom:68px;z-index:30;margin:0;font:italic 15px var(--serif);color:var(--mute);background:#181818ee;padding:4px 10px;border-radius:8px}
+body.editing [data-k]{outline:1px dashed #ffffff30;outline-offset:4px;border-radius:2px;cursor:text}
+body.editing [data-k]:hover{outline-color:#ffffff70}
+body.editing [data-k]:focus{outline:2px solid #9fc3ea;outline-offset:4px}
 @media(max-width:899px){
  .hero{grid-template-columns:1fr;gap:20px;padding-top:56px}.hero img{max-width:300px}
  .split{grid-template-columns:1fr;gap:0}
@@ -201,7 +206,7 @@ footer{padding:64px max(5vw,18px) 96px;border-top:1px solid var(--line)}
    <li id="ref-5">BYU Religious Studies Center. &ldquo;Seminary and Institute Recognition Pins (PDF).&rdquo; <a class="url" href="https://rsc.byu.edu/sites/default/files/pub_content/pdf/Seminary_and_Institute_%E2%80%8BRecognition_Pins.pdf" target="_blank" rel="noopener">https://rsc.byu.edu/sites/default/files/pub_content/pdf/Seminary_and_Institute_%E2%80%8BRecognition_Pins.pdf</a> <a href="#c5" aria-label="Back to citation 5 in the text">&#8617;</a></li>
    <li id="ref-6">Appleby College. &ldquo;Tuition and Fees.&rdquo; <a class="url" href="https://www.appleby.on.ca/tuition-fees" target="_blank" rel="noopener">https://www.appleby.on.ca/tuition-fees</a> <a href="#c6" aria-label="Back to citation 6 in the text">&#8617;</a></li>
   </ol>
-  <p style="margin-top:40px;font-size:14px"><a href="Zaydan%20Kabir%20Amanullah.html">Zaydan Kabir Amanullah &middot; Portfolio</a></p>
+  <p style="margin-top:40px;font-size:16px"><a href="Zaydan%20Kabir%20Amanullah.html">Zaydan Kabir Amanullah &middot; Portfolio</a></p>
  </div>
 </footer>
 
@@ -211,6 +216,96 @@ const links=[...document.querySelectorAll('.bar a')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('#top,#object,#genealogy,#social,#personal,#ai,#sources').forEach(s=>io.observe(s));
 }
+</script>
+<button id="edbtn" type="button" hidden>Edit text</button>
+<p id="edstat" role="status" hidden></p>
+<script>
+{
+/* Editable text. Each block of text gets a key from its place on the page.
+   Your edits are saved in this page's shared data, so everyone who opens the link sees them.
+   Only the owner and editors see the Edit button, and only once the saved edits have loaded. */
+const blocks=[];
+document.querySelectorAll('section[id],footer[id]').forEach(sec=>{
+ sec.querySelectorAll('.kick,h1,.lede,.num,h2,h3,p,figcaption,.refs li').forEach((el,i)=>{
+  if(el.closest('.refs li')&&el.tagName!=='LI')return;
+  el.dataset.k=sec.id+'-'+i;blocks.push(el);
+ });
+});
+const ORIG={};blocks.forEach(el=>ORIG[el.dataset.k]=el.innerHTML);
+
+/* only simple formatting survives a save: links, citations, italics, bold, line breaks */
+const OK={A:1,SUP:1,I:1,EM:1,B:1,STRONG:1,BR:1};
+function clean(html){
+ const t=document.createElement('template');t.innerHTML=String(html);
+ const walk=node=>{[...node.childNodes].forEach(n=>{
+  if(n.nodeType===3)return;
+  if(n.nodeType!==1){n.remove();return}
+  walk(n);
+  if(!OK[n.tagName]){
+   if(n.tagName==='DIV'||n.tagName==='P'){n.before(document.createElement('br'))}
+   n.replaceWith(...n.childNodes);return;
+  }
+  for(const a of [...n.attributes]){
+   const v=a.value,nm=a.name;
+   const keep=(nm==='href'&&n.tagName==='A'&&(/^https:\/\//.test(v)||/^#[\w-]+$/.test(v)))
+    ||(nm==='id'&&/^c\d+$/.test(v))
+    ||(nm==='class'&&v==='url')
+    ||(nm==='target'&&v==='_blank')
+    ||(nm==='rel'&&v==='noopener')
+    ||(nm==='aria-label'&&n.tagName==='A');
+   if(!keep)n.removeAttribute(nm);
+  }
+ })};
+ walk(t.content);
+ return t.innerHTML;
+}
+
+const btn=document.getElementById('edbtn'),stat=document.getElementById('edstat');
+const say=t=>{stat.hidden=!t;stat.textContent=t};
+let db=null,editing=false;const timers={},busy={},again={};
+
+async function save(k){
+ if(busy[k]){again[k]=true;return}
+ busy[k]=true;
+ const el=document.querySelector('[data-k="'+k+'"]');
+ try{await db.doc('edits/'+k).set({h:clean(el.innerHTML),at:Date.now()});say('Saved')}
+ catch(e){say('Not saved. Only the page owner can save edits.')}
+ busy[k]=false;if(again[k]){again[k]=false;save(k)}
+}
+document.addEventListener('input',e=>{
+ if(!editing)return;const el=e.target.closest&&e.target.closest('[data-k]');if(!el)return;
+ const k=el.dataset.k;say('Saving…');clearTimeout(timers[k]);timers[k]=setTimeout(()=>save(k),800);
+});
+/* paste as plain text so outside formatting does not come along */
+document.addEventListener('paste',e=>{
+ if(!editing||!(e.target.closest&&e.target.closest('[data-k]')))return;
+ e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'));
+});
+/* while editing, clicking a link places the cursor instead of jumping away */
+document.addEventListener('click',e=>{if(editing&&e.target.closest('[data-k] a'))e.preventDefault()},true);
+
+btn.addEventListener('click',()=>{
+ editing=!editing;document.body.classList.toggle('editing',editing);
+ blocks.forEach(el=>{if(editing){el.contentEditable='true';el.spellcheck=true}else el.removeAttribute('contenteditable')});
+ btn.textContent=editing?'Done editing':'Edit text';
+ say(editing?'Click any text to change it. Changes save as you type.':'');
+ if(!editing)setTimeout(()=>{if(!editing)say('')},50);
+});
+
+(async()=>{
+ if(!window.claude||typeof claude.use!=='function')return; /* a plain copy of the page: no editing */
+ let d;try{d=await claude.use('db')}catch(e){return}
+ if(!d)return;
+  try{
+  const snap=await d.collection('edits').get();
+  snap.docs.forEach(x=>{const v=x.data(),el=document.querySelector('[data-k="'+x.id+'"]');if(el&&v&&typeof v.h==='string')el.innerHTML=clean(v.h)});
+  db=d;
+  let u=null;try{u=await claude.use('user')}catch(e){}
+  if(u&&await u.canEdit())btn.hidden=false;
+ }catch(e){}
+})();
+}
+
 </script>
 </body>
 </html>
