@@ -40,9 +40,10 @@ sup{line-height:0;font:600 13px var(--serif);margin-left:1px}
 sup a{text-decoration:none;color:#9fc3ea;padding:0 2px}
 sup a:hover{text-decoration:underline}
 /* Q2 with the ring's views beside it */
-.split{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:minmax(0,680px) 240px;gap:56px;justify-content:center}
-.views{position:sticky;top:90px;align-self:start;margin:0;padding-top:56px}
-.views ul{list-style:none;margin:0;padding:0;display:grid;gap:18px;justify-items:center}
+.split{max-width:680px;margin:0 auto}
+.views{margin:0;padding-top:28px}
+.views ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;align-items:center;justify-items:center}
+.views img{width:100%!important;max-width:150px}
 .views img{display:block;height:auto;filter:drop-shadow(0 14px 18px #000)}
 .views figcaption{font:italic 15px/1.45 var(--serif);color:var(--mute);margin-top:20px}
 .note{font:italic 17px/1.5 var(--serif);color:var(--mute);border-left:2px solid #555;padding:2px 0 2px 14px}
@@ -81,10 +82,7 @@ body.editing [data-k]:focus{outline:2px solid #9fc3ea;outline-offset:4px}
 .photo{margin:8px 0 30px}.photo img{display:block;width:100%;max-width:520px;height:auto;border-radius:10px}.photo figcaption{font:italic 15px/1.45 var(--serif);color:var(--mute);margin-top:10px}
 @media(max-width:899px){
  .hero{grid-template-columns:1fr;gap:20px;padding-top:56px}.hero img{max-width:300px}
- .split{grid-template-columns:1fr;gap:0}
- .views{position:static;padding-top:24px;order:-1}
- .views ul{grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:10px}
- .views img{width:100%!important}
+ .views ul{gap:8px}
 }
 </style>
 </head>
