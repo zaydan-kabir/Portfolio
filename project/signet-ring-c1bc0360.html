@@ -82,7 +82,8 @@ body.can-edit .slot-img{min-height:180px;display:flex;align-items:center;justify
 body.editing [data-k]{outline:1px dashed #ffffff30;outline-offset:4px;border-radius:2px;cursor:text}
 body.editing [data-k]:hover{outline-color:#ffffff70}
 body.editing [data-k]:focus{outline:2px solid #9fc3ea;outline-offset:4px}
-.photo{margin:4px 0 30px}.photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:30% 78%;border-radius:10px}
+.photo{margin:4px 0 30px;width:calc(50% - 8px)}.photo img{display:block;width:100%;height:auto;border-radius:10px}
+@media(max-width:599px){.photo{width:100%}}
 @media(max-width:899px){
  .hero{grid-template-columns:1fr;gap:20px;padding-top:56px}.hero img{max-width:300px}
  .views ul{gap:6px}
