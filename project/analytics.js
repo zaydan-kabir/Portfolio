@@ -2,7 +2,7 @@
 // Paste your project API key (it starts with "phc_") between the quotes below.
 // This key is meant to be public, so it is safe to commit.
 (function () {
-  var POSTHOG_KEY = '';
+  var POSTHOG_KEY = 'phc_Ak2nbgbUTNQJvNU4dvu2ph65b6mfzpDGrVaZrtbuV39k';
   var POSTHOG_HOST = 'https://us.i.posthog.com';        // EU accounts: https://eu.i.posthog.com
   var POSTHOG_ASSETS = 'https://us-assets.i.posthog.com'; // EU accounts: https://eu-assets.i.posthog.com
 
