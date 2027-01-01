@@ -975,9 +975,6 @@
   </a>
 </section>
 
-<img id="img-horse"    src="assets/horse.png"        style="display:none">
-<img id="img-portrait" src="assets/bottom-left.png"  style="display:none">
-
 <div id="flash"></div>
 
 <!-- ── Info / Contact buttons ─────────────────────────── -->
@@ -1289,19 +1286,31 @@ const zaydanAnimationReady = (() => {
     return g;
   }
 
-  function initGrids() {
-    const hImg = document.getElementById('img-horse');
-    const pImg = document.getElementById('img-portrait');
-    if (hImg && hImg.complete && hImg.naturalWidth > 0 && !horseGrid)
-      horseGrid = precomputeGridStats(toGrid(hImg, H_COLS, H_ROWS));
-    if (pImg && pImg.complete && pImg.naturalWidth > 0 && !portraitGrid)
-      portraitGrid = precomputeGridStats(toGrid(pImg, P_COLS, P_ROWS));
+  // Draw from an image only once every byte has arrived. A half-loaded one reads
+  // as solid black and would draw a block of characters instead of the artwork.
+  // fetch() is used because it fails if the download is cut off, while an <img>
+  // can count as loaded (Firefox). On failure, try again up to three times.
+  async function loadGrid(src, cols, rows, retries = 3) {
+    try {
+      const res = await fetch(src);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const url = URL.createObjectURL(await res.blob());
+      try {
+        const img = new Image();
+        img.src = url;
+        await img.decode();
+        return precomputeGridStats(toGrid(img, cols, rows));
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    } catch (err) {
+      if (retries === 0) return null;
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      return loadGrid(src, cols, rows, retries - 1);
+    }
   }
-  // Only read an image once it has fully downloaded. A half-loaded one reads
-  // as solid black and draws a block of characters instead of the artwork.
-  initGrids();
-  ['img-horse', 'img-portrait'].forEach(id => document.getElementById(id).addEventListener('load', initGrids));
-  window.addEventListener('load', initGrids);
+  loadGrid('assets/horse.png', H_COLS, H_ROWS).then(g => { horseGrid = g; });
+  loadGrid('assets/bottom-left.png', P_COLS, P_ROWS).then(g => { portraitGrid = g; });
   // If the typographic renderer is unavailable, the monospace one below is used.
   buildTypoPalette(H_CH).then(p => { typoPalette = p; }).catch(() => {});
 
