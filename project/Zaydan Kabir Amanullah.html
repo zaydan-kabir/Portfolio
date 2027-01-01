@@ -1292,14 +1292,18 @@ const zaydanAnimationReady = (() => {
   function initGrids() {
     const hImg = document.getElementById('img-horse');
     const pImg = document.getElementById('img-portrait');
-    if (hImg && hImg.naturalWidth > 0 && !horseGrid)
+    if (hImg && hImg.complete && hImg.naturalWidth > 0 && !horseGrid)
       horseGrid = precomputeGridStats(toGrid(hImg, H_COLS, H_ROWS));
-    if (pImg && pImg.naturalWidth > 0 && !portraitGrid)
+    if (pImg && pImg.complete && pImg.naturalWidth > 0 && !portraitGrid)
       portraitGrid = precomputeGridStats(toGrid(pImg, P_COLS, P_ROWS));
   }
+  // Only read an image once it has fully downloaded. A half-loaded one reads
+  // as solid black and draws a block of characters instead of the artwork.
   initGrids();
+  ['img-horse', 'img-portrait'].forEach(id => document.getElementById(id).addEventListener('load', initGrids));
   window.addEventListener('load', initGrids);
-  buildTypoPalette(H_CH).then(p => { typoPalette = p; });
+  // If the typographic renderer is unavailable, the monospace one below is used.
+  buildTypoPalette(H_CH).then(p => { typoPalette = p; }).catch(() => {});
 
   // ── Render helpers ────────────────────────────────────────────────
   // Hot path — runs ~6500 fillText calls per frame across both grids.
@@ -1324,17 +1328,12 @@ const zaydanAnimationReady = (() => {
       const aQ = ((alpha * 64) | 0) / 64;
 
       if (typoPalette) {
-        const flicker = Math.sin(t * 1.1 + c * 0.38 + r * 0.22) > 0.88 ? 0.05 : 0;
-        const best = findBestChar(typoPalette, Math.min(1, norm + flicker), cw);
+        const best = findBestChar(typoPalette, norm, cw);
         ctx.font = best.fontStr;
         ctx.fillStyle = `rgba(${asciiColor},${aQ})`;
         ctx.fillText(best.ch, c * cw, (r + 1) * ch);
       } else {
-        const flicker = Math.sin(t * 1.1 + c * 0.38 + r * 0.22) > 0.82 ? 1 : 0;
-        const base = (norm * rampMax) | 0;
-        let ci = base + flicker;
-        if (ci > rampMax) ci = rampMax;
-        const char = RAMP[ci];
+        const char = RAMP[(norm * rampMax) | 0];
         if (!char || char === ' ') continue;
         ctx.font = `bold ${ch}px 'Courier New', monospace`;
         ctx.fillStyle = `rgba(${asciiColor},${aQ})`;
