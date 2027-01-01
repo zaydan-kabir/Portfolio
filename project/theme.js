@@ -87,6 +87,59 @@
     setUpScrollCursorShield();
   }
 
+  // Keep the custom dot in step with the real mouse. A page only learns where the
+  // mouse is once it moves, so the dot used to wait in the top-left corner after
+  // every page change, and it froze in place when the mouse went into an embedded
+  // PDF or video, or left the window. Now each page passes the last position to the
+  // next one, and the dot hides whenever its position is unknown.
+  function setUpCursorPresence() {
+    if (!window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
+    var key = 'zaydan-cursor';
+    var last = null;
+
+    function setAway(away) {
+      root.classList.toggle('cursor-away', away);
+    }
+
+    // Replays the saved position as a mouse move, so each page's own cursor code
+    // puts the dot there. Returns false if there is no recent position.
+    function restorePosition() {
+      var saved = null;
+      try { saved = JSON.parse(sessionStorage.getItem(key)); } catch (err) {}
+      if (!saved || Date.now() - saved.t > 5000) return false;
+      document.dispatchEvent(new MouseEvent('mousemove', { clientX: saved.x, clientY: saved.y }));
+      return true;
+    }
+
+    setAway(!restorePosition());
+
+    document.addEventListener('mousemove', function (e) {
+      if (!e.isTrusted) return;
+      last = { x: e.clientX, y: e.clientY };
+      setAway(false);
+    }, { passive: true });
+    document.addEventListener('mouseover', function (e) {
+      // Embedded frames keep mouse moves to themselves and draw their own cursor.
+      if (/^(IFRAME|OBJECT|EMBED)$/.test(e.target.tagName)) { last = null; setAway(true); }
+    });
+    document.addEventListener('mouseleave', function () { last = null; setAway(true); });
+
+    window.addEventListener('pagehide', function () {
+      try {
+        if (last) sessionStorage.setItem(key, JSON.stringify({ x: last.x, y: last.y, t: Date.now() }));
+        else sessionStorage.removeItem(key);
+      } catch (err) {}
+    });
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted) setAway(!restorePosition());
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setUpCursorPresence);
+  } else {
+    setUpCursorPresence();
+  }
+
   function applyTheme(theme) {
     theme = normalizeTheme(theme);
     root.dataset.theme = theme;
