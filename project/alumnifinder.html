@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AlumniFinder</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%233b35d9'%3E%3Crect x='30' y='30' width='40' height='40'/%3E%3Cpath d='M50 4l12 18H38zM4 50l18-12v24zM96 50L78 38v24zM28 78h20L38 96zM52 78h20L62 96z'/%3E%3C/g%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<script src="analytics.js"></script>
+<style>
+  :root{
+    --paper:#f4f1e8; --card:#fffdf7; --ink:#16151a; --muted:#6a6770; --line:#ddd8ca;
+    --accent:#3b35d9; --accent-soft:#e8e6fb; --good:#17774f;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--paper:#121114; --card:#1b1a1f; --ink:#f1efe9; --muted:#a19da8; --line:#302e36;
+      --accent:#9691ff; --accent-soft:#27244a; --good:#5fd0a0;}
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font:16px/1.6 'Lora',Georgia,serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px 64px}
+  .mono{font:500 11px/1.4 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  header{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--line);gap:12px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px}
+  .mascot{color:var(--accent);flex:none}
+  #mascot .t{animation:bob 2.4s ease-in-out infinite;transform-origin:50px 50px}
+  #mascot .t:nth-of-type(2){animation-delay:.15s}#mascot .t:nth-of-type(3){animation-delay:.3s}
+  #mascot .t:nth-of-type(4){animation-delay:.45s}#mascot .t:nth-of-type(5){animation-delay:.6s}
+  @keyframes bob{50%{transform:scale(1.07)}}
+  h1{font-size:clamp(34px,6vw,60px);font-weight:500;line-height:1.08;letter-spacing:-.02em}
+  h2{font-size:clamp(24px,3.4vw,32px);font-weight:500;line-height:1.2}
+  em{color:var(--accent)}
+  .lede{color:var(--muted);max-width:52ch;margin:12px 0 0}
+  nav.steps{display:flex;gap:6px;overflow-x:auto;padding:14px 0;margin-bottom:28px;border-bottom:1px solid var(--line)}
+  nav.steps button{flex:none;background:none;border:1px solid transparent;border-radius:999px;padding:6px 12px;color:var(--muted);cursor:pointer;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+  nav.steps button[aria-current="step"]{border-color:var(--ink);color:var(--ink)}
+  nav.steps button:disabled{opacity:.4;cursor:default}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .btn{font:500 15px 'Lora',serif;border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:999px;padding:10px 22px;cursor:pointer}
+  .btn.ghost{background:none;color:var(--ink)}
+  .btn:disabled{opacity:.35;cursor:default}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .between{justify-content:space-between}
+  input,textarea,select{font:16px 'Lora',serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+  label{display:block;font-size:14px;margin-bottom:14px}
+  label>span{display:block;margin-bottom:5px}
+  .chip{font:15px 'Lora',serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
+  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--card)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+  .hero{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;padding:20px 0}
+  .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin:22px 0}
+  .person{text-align:left;color:var(--ink);font:inherit;cursor:pointer;display:flex;gap:14px}
+  .person[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);background:var(--accent-soft)}
+  .av{width:44px;height:44px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font:500 13px 'IBM Plex Mono',monospace;flex:none}
+  .person[aria-pressed="true"] .av{background:var(--card)}
+  #booked:not(:empty){margin-bottom:14px}
+  .person strong{display:block;line-height:1.3}
+  .person small{display:block;color:var(--muted);font-size:13px;line-height:1.45}
+  .match{color:var(--good);font:500 11px 'IBM Plex Mono',monospace}
+  .drafts{display:grid;grid-template-columns:220px 1fr 240px;gap:16px;margin:22px 0;align-items:start}
+  .list button{display:block;width:100%;text-align:left;background:none;border:0;border-left:2px solid var(--line);padding:9px 12px;color:var(--muted);font:14px 'Lora',serif;cursor:pointer}
+  .list button[aria-pressed="true"]{border-color:var(--accent);color:var(--ink);font-weight:600}
+  textarea#body{min-height:410px;resize:vertical;line-height:1.65}
+  .meter{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0}
+  .meter i{display:block;height:100%;background:var(--good);transition:width .3s}
+  .checks{list-style:none;font-size:13px;color:var(--muted)}
+  .checks li::before{content:"○ "}
+  .checks li.ok{color:var(--ink)}
+  .checks li.ok::before{content:"● ";color:var(--good)}
+  .preview{white-space:pre-wrap;overflow-wrap:anywhere}
+  .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+  .log{font:12px/1.7 'IBM Plex Mono',monospace;max-height:150px;overflow:auto;color:var(--muted)}
+  details.dev{margin-top:48px;border-top:1px solid var(--line);padding-top:16px}
+  details.dev summary{cursor:pointer}
+  footer{margin-top:28px;font-size:13px;color:var(--muted)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  [hidden]{display:none!important}
+  @media (max-width:820px){.hero,.two,.drafts{grid-template-columns:1fr}.slots{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mascot" viewBox="0 0 100 100" fill="currentColor" overflow="visible">
+    <rect x="31" y="31" width="38" height="38" rx="3"/>
+    <circle cx="42" cy="47" r="3.5" fill="var(--paper)"/><circle cx="58" cy="47" r="3.5" fill="var(--paper)"/>
+    <path d="M42 57q8 7 16 0" stroke="var(--paper)" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path class="t" d="M50 6l12 18H38z"/>
+    <path class="t" d="M6 50l18-12v24z"/>
+    <path class="t" d="M94 50L76 38v24z"/>
+    <path class="t" d="M27 76h20L37 94z"/>
+    <path class="t" d="M53 76h20L63 94z"/>
+  </symbol>
+</svg>
+
+<div class="wrap">
+  <header>
+    <div class="brand"><svg class="mascot" width="34" height="34"><use href="#mascot"/></svg>AlumniFinder</div>
+    <span class="mono">Interactive demo</span>
+  </header>
+  <nav class="steps" id="steps" aria-label="Steps"></nav>
+
+  <main>
+    <section data-step="0">
+      <div class="hero">
+        <div>
+          <h1>People <em>want</em> to help.</h1>
+          <p class="lede">AlumniFinder finds alumni from your school in the industries you care about, drafts a note that sounds like you, and gets the coffee chat on your calendar.</p>
+          <div style="margin:26px 0 0">
+            <label><span>Your first name</span><input class="ph-no-capture" id="name" autocomplete="off" placeholder="Sam" maxlength="40"></label>
+            <label><span>School email</span><input class="ph-no-capture" id="email" autocomplete="off" placeholder="sam@university.edu" maxlength="80"></label>
+            <div class="row">
+              <button class="btn" id="connect">Connect school email</button>
+              <span class="mono" id="err" role="alert"></span>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center">
+          <svg class="mascot" width="240" height="240" aria-hidden="true"><use href="#mascot"/></svg>
+          <p class="mono" style="margin-top:16px">Work smarter, not harder</p>
+        </div>
+      </div>
+    </section>
+
+    <section data-step="1" hidden>
+      <h2>Where do you want to go?</h2>
+      <p class="lede">Pick your industries and tell us a little about you.</p>
+      <div class="row" id="industries" style="margin:22px 0"></div>
+      <div class="two">
+        <label><span>What you study</span><input class="ph-no-capture" id="major" placeholder="Design" maxlength="50"></label>
+        <label><span>Something you made or care about</span><input class="ph-no-capture" id="hook" placeholder="a type specimen I designed" maxlength="100"></label>
+      </div>
+      <button class="btn" id="find">Find relevant alumni</button>
+    </section>
+
+    <section data-step="2" hidden>
+      <h2>Alumni who fit</h2>
+      <p class="lede">Select the people you would like to email.</p>
+      <div class="people" id="people"></div>
+      <div class="row between">
+        <span class="mono" id="count"></span>
+        <button class="btn" id="draft">See drafts</button>
+      </div>
+    </section>
+
+    <section data-step="3" hidden>
+      <h2>Your drafts</h2>
+      <p class="lede">Tune them in the playground, or edit any line yourself.</p>
+      <div class="drafts">
+        <div class="list" id="who"></div>
+        <div>
+          <label><span class="mono">Subject</span><input class="ph-no-capture" id="subject"></label>
+          <label><span class="mono">Message</span><textarea id="body" class="ph-no-capture"></textarea></label>
+        </div>
+        <aside class="card">
+          <p class="mono" style="margin-bottom:12px">AI playground</p>
+          <label><span>Tone</span><select id="tone"><option value="warm">Warm</option><option value="direct">Direct</option><option value="curious">Curious</option></select></label>
+          <label><span>The ask</span><select id="ask"><option value="chat">15 minute chat</option><option value="advice">One piece of advice</option><option value="work">Look at my work</option></select></label>
+          <button class="btn ghost" id="optimize" style="width:100%">Optimize</button>
+          <div style="margin-top:18px">
+            <div class="row between"><span class="mono">Reply readiness</span><span class="mono" id="score"></span></div>
+            <div class="meter"><i id="bar"></i></div>
+            <ul class="checks" id="checks"></ul>
+          </div>
+        </aside>
+      </div>
+      <button class="btn" id="toPreview">Preview email</button>
+    </section>
+
+    <section data-step="4" hidden>
+      <h2>One last look</h2>
+      <div class="card" style="margin:20px 0;max-width:680px">
+        <p class="mono">To</p><p id="pTo"></p>
+        <p class="mono" style="margin-top:10px">Subject</p><p id="pSubject" style="font-weight:600"></p>
+        <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+        <p class="preview ph-no-capture" id="pBody"></p>
+      </div>
+      <div class="row">
+        <button class="btn ghost" id="back">Keep editing</button>
+        <button class="btn" id="send">Send (demo)</button>
+      </div>
+    </section>
+
+    <section data-step="5" hidden>
+      <div class="row" style="gap:18px;flex-wrap:nowrap">
+        <svg class="mascot" width="72" height="72" aria-hidden="true"><use href="#mascot"/></svg>
+        <div><h2 id="sentTitle"></h2><p class="lede" style="margin-top:2px">In this demo they say yes. Connect your calendar and pick a time.</p></div>
+      </div>
+      <div class="card" style="margin-top:24px">
+        <div class="row between"><span class="mono">Calendar</span><button class="btn ghost" id="cal">Connect calendar</button></div>
+        <div class="slots" id="slots"></div>
+        <p id="booked" role="status"></p>
+        <button class="btn" id="ics" hidden>Download calendar invite</button>
+      </div>
+      <div class="row" style="margin-top:20px">
+        <button class="btn ghost" id="next">Email the next person</button>
+        <button class="btn ghost" id="restart">Start over</button>
+      </div>
+    </section>
+  </main>
+
+  <details class="dev">
+    <summary class="mono">Behind the scenes: product analytics</summary>
+    <p class="lede" style="font-size:14px">Each step is a PostHog event, so you can see where people drop off. Names, emails and message text are never included in these events. Events send on the live site only.</p>
+    <div class="log" id="log" style="margin-top:10px"></div>
+  </details>
+  <footer>Concept by Zaydan Kabir Amanullah. All alumni and companies are fictional. The AI drafting is simulated with templates, no email is sent, and no account is connected.</footer>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var STEPS = ['Connect','Industries','Alumni','Drafts','Preview','Calendar'];
+  var ALUMNI = [
+    ['Maya Okafor','Product Designer','Lumen Labs','Design',2019],
+    ['Daniel Reyes','Brand Designer','Studio Parallel','Design',2021],
+    ['Priya Raman','Design Engineer','Fernway','Technology',2022],
+    ['Jonah Weiss','Software Engineer','Cobalt Systems','Technology',2018],
+    ['Elena Marsh','Product Manager','Tidewater Pay','Finance',2017],
+    ['Marcus Bell','Analyst','Harborline Capital','Finance',2023],
+    ['Sofia Lindqvist','Art Director','Paper Kite','Media',2016],
+    ['Theo Nakamura','Motion Designer','Northframe','Media',2020],
+    ['Aisha Karim','UX Researcher','Wellspring Health','Health',2019],
+    ['Ben Alvarez','Program Lead','Greenfield Fund','Social impact',2018]
+  ].map(function(a,i){ return {id:i,name:a[0],role:a[1],co:a[2],ind:a[3],year:a[4]}; });
+  var INDUSTRIES = ALUMNI.map(function(a){return a.ind;}).filter(function(v,i,s){return s.indexOf(v)===i;});
+
+  var state;
+  function fresh(){ return {step:0,max:0,inds:[],picked:[],drafts:{},current:null,slot:null,cal:false,sent:{}}; }
+
+  function track(name, props){
+    var live = window.posthog && window.posthog.__loaded;
+    if (live) window.posthog.capture('alumnifinder_' + name, props);
+    var line = document.createElement('div');
+    line.textContent = 'alumnifinder_' + name + (props ? ' ' + JSON.stringify(props) : '') + (live ? '  sent' : '  preview only');
+    $('log').prepend(line);
+  }
+
+  function el(tag, text, cls){
+    var n = document.createElement(tag);
+    if (text != null) n.textContent = text;
+    if (cls) n.className = cls;
+    return n;
+  }
+  function toggle(list, v){ var i = list.indexOf(v); if (i < 0) list.push(v); else list.splice(i,1); }
+  function first(a){ return a.name.split(' ')[0]; }
+  function person(){ return ALUMNI[state.current]; }
+
+  function go(n, stay){
+    state.step = n; state.max = Math.max(state.max, n);
+    document.querySelectorAll('section[data-step]').forEach(function(s){ s.hidden = +s.dataset.step !== n; });
+    var nav = $('steps'); nav.textContent = '';
+    STEPS.forEach(function(label,i){
+      var b = el('button', (i+1) + ' ' + label);
+      b.disabled = i > state.max;
+      if (i === n) b.setAttribute('aria-current','step');
+      b.onclick = function(){ if (i === 4) showPreview(); else go(i); };
+      nav.appendChild(b);
+    });
+    if (!stay) window.scrollTo(0,0);
+  }
+
+  function renderIndustries(){
+    var box = $('industries'); box.textContent = '';
+    INDUSTRIES.forEach(function(name){
+      var b = el('button', name, 'chip');
+      b.setAttribute('aria-pressed', state.inds.indexOf(name) > -1);
+      b.onclick = function(){ toggle(state.inds, name); state.max = 1; renderIndustries(); go(1); };
+      box.appendChild(b);
+    });
+    $('find').disabled = !state.inds.length;
+  }
+
+  function renderPeople(){
+    var box = $('people'); box.textContent = '';
+    ALUMNI.filter(function(a){ return state.inds.indexOf(a.ind) > -1; })
+      .sort(function(a,b){ return b.year - a.year; })
+      .forEach(function(a){
+        var b = el('button', null, 'card person');
+        b.setAttribute('aria-pressed', state.picked.indexOf(a.id) > -1);
+        var info = el('span');
+        info.append(el('strong', a.name), el('small', a.role + ' at ' + a.co), el('small', 'Class of ' + a.year + ', your school'),
+          el('span', a.year >= 2021 ? 'Recent grad, likely to relate' : 'Works in ' + a.ind.toLowerCase(), 'match'));
+        b.append(el('span', a.name.split(' ').map(function(w){return w[0];}).join(''), 'av'), info);
+        b.onclick = function(){ toggle(state.picked, a.id); state.max = 2; renderPeople(); go(2, true); };
+        box.appendChild(b);
+      });
+    $('count').textContent = state.picked.length + ' selected';
+    $('draft').disabled = !state.picked.length;
+  }
+
+  // Draft writer. A real version would call an AI model from a server here.
+  function compose(a, tone, ask){
+    var me = $('name').value.trim() || 'Sam';
+    var major = $('major').value.trim() || 'design';
+    var hook = $('hook').value.trim();
+    var open = {
+      warm: 'I hope your week is going well. I am ' + me + ', a student studying ' + major + ' at your old school.',
+      direct: 'I am ' + me + ', a student studying ' + major + ' at your alma mater.',
+      curious: 'I came across your path from our school to ' + a.co + ' and wanted to know how you got there. I am ' + me + ', studying ' + major + '.'
+    }[tone];
+    var why = 'Your work as ' + (/^[AEIO]/.test(a.role) ? 'an ' : 'a ') + a.role + ' at ' + a.co + ' is close to where I hope to go.' + (hook ? ' Lately I have been focused on ' + hook + '.' : '');
+    var request = {
+      chat: 'Would you have 15 minutes for a quick chat in the next few weeks?',
+      advice: 'If you had one piece of advice for someone starting out, what would it be?',
+      work: 'Would you be open to looking at one project and telling me what you would change?'
+    }[ask];
+    return {
+      subject: tone === 'direct' ? 'Quick question from a student at your alma mater' : 'A student from your school, curious about ' + a.co,
+      body: 'Hi ' + first(a) + ',\n\n' + open + '\n\n' + why + '\n\n' + request + '\n\nThank you,\n' + me,
+      tone: tone, ask: ask
+    };
+  }
+
+  function checks(){
+    var body = $('body').value, a = person(), words = body.trim().split(/\s+/).length, hook = $('hook').value.trim();
+    var list = [
+      ['Names them and their company', body.indexOf(first(a)) > -1 && body.indexOf(a.co) > -1],
+      ['Mentions your school tie', /school|alma mater|alum/i.test(body)],
+      ['Includes something about you', !!hook && body.indexOf(hook) > -1],
+      ['Ends with one clear question', (body.match(/\?/g) || []).length === 1],
+      ['Under 90 words', words <= 90]
+    ];
+    var ok = list.filter(function(c){return c[1];}).length;
+    $('score').textContent = ok * 20 + '%';
+    $('bar').style.width = ok * 20 + '%';
+    var ul = $('checks'); ul.textContent = '';
+    list.forEach(function(c){ ul.appendChild(el('li', c[0], c[1] ? 'ok' : '')); });
+  }
+
+  function save(){ var d = state.drafts[state.current]; d.subject = $('subject').value; d.body = $('body').value; }
+
+  function openDraft(id){
+    state.current = id;
+    var d = state.drafts[id] || (state.drafts[id] = compose(ALUMNI[id], 'warm', 'chat'));
+    $('subject').value = d.subject; $('body').value = d.body;
+    $('tone').value = d.tone; $('ask').value = d.ask;
+    var box = $('who'); box.textContent = '';
+    state.picked.forEach(function(p){
+      var b = el('button', ALUMNI[p].name + (state.sent[p] ? ' (sent)' : ''));
+      b.setAttribute('aria-pressed', p === id);
+      b.onclick = function(){ openDraft(p); };
+      box.appendChild(b);
+    });
+    checks();
+  }
+
+  function rewrite(){
+    state.drafts[state.current] = compose(person(), $('tone').value, $('ask').value);
+    openDraft(state.current);
+    track('draft_tuned', {tone: $('tone').value, ask: $('ask').value});
+  }
+
+  function showPreview(){
+    var d = state.drafts[state.current];
+    $('pTo').textContent = person().name + ', ' + person().co;
+    $('pSubject').textContent = d.subject;
+    $('pBody').textContent = d.body;
+    $('send').disabled = !!state.sent[state.current];
+    go(4); track('email_previewed');
+  }
+
+  function slotDates(){
+    var out = [], d = new Date(), hours = [10,13,16];
+    while (out.length < 3){
+      d.setDate(d.getDate()+1);
+      if (d.getDay() % 6 === 0) continue;
+      var s = new Date(d); s.setHours(hours[out.length],0,0,0); out.push(s);
+    }
+    return out;
+  }
+  function nice(d){ return d.toLocaleString(undefined,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}); }
+
+  function renderCalendar(){
+    var box = $('slots'); box.textContent = '';
+    $('cal').textContent = state.cal ? 'Calendar connected' : 'Connect calendar';
+    $('cal').disabled = state.cal;
+    if (state.cal) slotDates().forEach(function(d){
+      var b = el('button', nice(d), 'chip');
+      b.setAttribute('aria-pressed', !!state.slot && +state.slot === +d);
+      b.onclick = function(){ state.slot = d; renderCalendar(); track('chat_booked'); };
+      box.appendChild(b);
+    });
+    $('booked').textContent = state.slot ? 'Booked: 15 minutes with ' + ALUMNI[state.sentTo].name + ', ' + nice(state.slot) + '.' : '';
+    $('ics').hidden = !state.slot;
+  }
+
+  $('connect').onclick = function(){
+    if (!/^[^@\s]+@[^@\s]+\.(edu(\.[a-z]{2})?|ac\.[a-z]{2})$/i.test($('email').value.trim())){
+      $('err').textContent = 'Use a school address, like sam@university.edu'; return;
+    }
+    $('err').textContent = ''; track('email_connected'); go(1);
+  };
+  $('find').onclick = function(){
+    state.picked = state.picked.filter(function(id){ return state.inds.indexOf(ALUMNI[id].ind) > -1; });
+    state.drafts = {};
+    renderPeople(); go(2); track('alumni_searched', {industries: state.inds});
+  };
+  $('draft').onclick = function(){ openDraft(state.picked[0]); go(3); track('drafts_opened', {count: state.picked.length}); };
+  $('subject').oninput = $('body').oninput = function(){ save(); checks(); };
+  $('tone').onchange = $('ask').onchange = rewrite;
+  $('optimize').onclick = function(){
+    var d = compose(person(), 'direct', $('ask').value);
+    state.drafts[state.current] = d; openDraft(state.current); track('draft_optimized');
+  };
+  $('toPreview').onclick = showPreview;
+  $('back').onclick = function(){ openDraft(state.current); go(3); };
+  $('send').onclick = function(){
+    state.sent[state.current] = true; state.sentTo = state.current; state.slot = null;
+    $('sentTitle').textContent = 'Sent to ' + first(person()) + '.';
+    $('next').hidden = !state.picked.some(function(p){ return !state.sent[p]; });
+    renderCalendar(); go(5); track('email_sent_demo');
+  };
+  $('cal').onclick = function(){ state.cal = true; renderCalendar(); track('calendar_connected'); };
+  $('ics').onclick = function(){
+    var stamp = function(d){ return d.toISOString().replace(/[-:]|\.\d{3}/g,''); };
+    var ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//AlumniFinder//Demo//EN','BEGIN:VEVENT',
+      'UID:' + Date.now() + '@alumnifinder.demo','DTSTAMP:' + stamp(new Date()),'DTSTART:' + stamp(state.slot),
+      'DTEND:' + stamp(new Date(+state.slot + 15*60000)),'SUMMARY:Coffee chat with ' + ALUMNI[state.sentTo].name + ' (demo)',
+      'END:VEVENT','END:VCALENDAR'].join('\r\n');
+    var url = URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
+    var a = el('a'); a.href = url; a.download = 'coffee-chat.ics'; a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+    track('invite_downloaded');
+  };
+  $('next').onclick = function(){
+    var id = state.picked.filter(function(p){ return !state.sent[p]; })[0];
+    openDraft(id); go(3);
+  };
+  $('restart').onclick = function(){
+    state = fresh(); ['name','email','major','hook'].forEach(function(i){ $(i).value=''; });
+    renderIndustries(); go(0);
+  };
+
+  state = fresh(); renderIndustries(); go(0);
+})();
+</script>
+</body>
+</html>
