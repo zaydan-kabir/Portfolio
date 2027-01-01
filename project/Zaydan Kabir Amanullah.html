@@ -1328,12 +1328,17 @@ const zaydanAnimationReady = (() => {
       const aQ = ((alpha * 64) | 0) / 64;
 
       if (typoPalette) {
-        const best = findBestChar(typoPalette, norm, cw);
+        const flicker = Math.sin(t * 1.1 + c * 0.38 + r * 0.22) > 0.88 ? 0.05 : 0;
+        const best = findBestChar(typoPalette, Math.min(1, norm + flicker), cw);
         ctx.font = best.fontStr;
         ctx.fillStyle = `rgba(${asciiColor},${aQ})`;
         ctx.fillText(best.ch, c * cw, (r + 1) * ch);
       } else {
-        const char = RAMP[(norm * rampMax) | 0];
+        const flicker = Math.sin(t * 1.1 + c * 0.38 + r * 0.22) > 0.82 ? 1 : 0;
+        const base = (norm * rampMax) | 0;
+        let ci = base + flicker;
+        if (ci > rampMax) ci = rampMax;
+        const char = RAMP[ci];
         if (!char || char === ' ') continue;
         ctx.font = `bold ${ch}px 'Courier New', monospace`;
         ctx.fillStyle = `rgba(${asciiColor},${aQ})`;
