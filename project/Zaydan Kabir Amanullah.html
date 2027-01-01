@@ -979,10 +979,9 @@
 
 <!-- ── Info / Contact buttons ─────────────────────────── -->
 <div id="page-info-contact">
-  <button class="pixel-btn" id="page-btn-info">info</button>
   <button class="pixel-btn" id="page-btn-contact">contact</button>
-  <button class="pixel-btn" id="page-btn-resume">resume</button>
   <a class="pixel-btn" href="privacy.html" style="text-decoration:none">privacy</a>
+  <button class="pixel-btn" id="page-btn-resume">resume</button>
 </div>
 <div id="page-popup" class="p-popup-overlay" style="display:none">
   <div class="p-popup-box">
@@ -1569,15 +1568,9 @@ const zaydanAnimationReady = (() => {
     requestAnimationFrame(drawTrail);
   })();
 
-  // ── Info / Contact popup ──────────────────────────────────────────
+  // ── Contact popup ──────────────────────────────────────────
   const pagePopup  = document.getElementById('page-popup');
   const pagePopupTxt = document.getElementById('page-popup-content');
-  document.getElementById('page-btn-info').addEventListener('click', () => {
-    pagePopupTxt.innerHTML = `
-      <p>Zaydan is an AI-native design engineer based in Stanford, California, whose work sits at the intersection of human-centered design, systems thinking, and social impact.</p>
-    `;
-    pagePopup.style.display = 'flex';
-  });
   document.getElementById('page-btn-contact').addEventListener('click', () => {
     pagePopupTxt.innerHTML = `
       <p class="contact-label">General Inquiries</p>
