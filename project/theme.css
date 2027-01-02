@@ -4,7 +4,6 @@
   --theme-bg-light: #f0f0f0;
   --theme-ink-light: #0a0a0a;
   --theme-cursor: #fff;
-  --theme-cursor-ring: #0a0a0a;
   color-scheme: dark;
 }
 
@@ -15,7 +14,6 @@ html[data-theme="dark"] {
   --gray2: #8a8a8a;
   --gray3: #2a2a2a;
   --theme-cursor: #fff;
-  --theme-cursor-ring: #0a0a0a;
   color-scheme: dark;
 }
 
@@ -26,7 +24,6 @@ html[data-theme="light"] {
   --gray2: #666;
   --gray3: #cfcfcf;
   --theme-cursor: #0a0a0a;
-  --theme-cursor-ring: #f0f0f0;
   color-scheme: light;
 }
 
@@ -86,9 +83,6 @@ body *::after {
 
 #cursor {
   z-index: 10003 !important;
-  /* Blends into the page background, and keeps the dot visible over pictures
-     and tiles that are the same color as the dot. */
-  box-shadow: 0 0 0 1.5px var(--theme-cursor-ring);
 }
 
 html.cursor-away #cursor,
