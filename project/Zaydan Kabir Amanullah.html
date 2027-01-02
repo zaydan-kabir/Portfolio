@@ -6,6 +6,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <script>
+    // Show the clean home address (www.zaydanka.com) instead of this long file path.
+    // The <base> keeps this page's relative links and files loading from project/.
+    // Refreshing is safe: the root index.html sends visitors back to this page.
+    (function () {
+      var root = location.pathname.match(/^(.*\/)project\/[^\/]+$/);
+      if (!root || location.protocol === 'file:' || window.top !== window) return;
+      var base = document.createElement('base');
+      base.href = location.origin + root[1] + 'project/';
+      document.head.appendChild(base);
+      history.replaceState(history.state, '', root[1] + location.search + location.hash);
+    })();
+  </script>
   <meta name="theme-color" content="#0a0a0a">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1131,7 +1144,12 @@ const zaydanAnimationReady = (() => {
       e.preventDefault();
       const href = link.getAttribute('href');
       overlay.classList.add('covering');
-      setTimeout(() => { window.location.href = href; }, 460);
+      // The name link reopens this same page, so don't add an extra Back step.
+      const samePage = link.classList.contains('h-name');
+      setTimeout(() => {
+        if (samePage) window.location.replace(href);
+        else window.location.href = href;
+      }, 460);
     });
   });
 
