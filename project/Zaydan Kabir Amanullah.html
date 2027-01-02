@@ -1144,7 +1144,12 @@ const zaydanAnimationReady = (() => {
       e.preventDefault();
       const href = link.getAttribute('href');
       overlay.classList.add('covering');
-      setTimeout(() => { window.location.href = href; }, 460);
+      // The name link reopens this same page, so don't add an extra Back step.
+      const samePage = link.classList.contains('h-name');
+      setTimeout(() => {
+        if (samePage) window.location.replace(href);
+        else window.location.href = href;
+      }, 460);
     });
   });
 
